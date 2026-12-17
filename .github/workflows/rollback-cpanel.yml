@@ -1,0 +1,58 @@
+name: Roll back Tervanoq on cPanel
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps_back:
+        description: Previous activated release to restore (1–7)
+        required: true
+        default: 1
+        type: number
+      public_dir:
+        description: auto, public_html, or a directory relative to cPanel home
+        default: auto
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  production-config:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      deployment: false
+    outputs:
+      app_url: ${{ steps.config.outputs.app_url }}
+      public_dir: ${{ steps.config.outputs.public_dir }}
+      cpanel_domain: ${{ steps.config.outputs.cpanel_domain }}
+      health_path: ${{ steps.config.outputs.health_path }}
+    steps:
+      - name: Read production environment variables
+        id: config
+        shell: bash
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CPANEL_PUBLIC_DIR: ${{ vars.CPANEL_PUBLIC_DIR }}
+          CPANEL_DOMAIN: ${{ vars.CPANEL_DOMAIN }}
+          CPANEL_HEALTH_PATH: ${{ vars.CPANEL_HEALTH_PATH }}
+          INPUT_PUBLIC_DIR: ${{ inputs.public_dir }}
+        run: |
+          printf 'app_url=%s\n' "${APP_URL:-https://tervanoq.com}" >> "$GITHUB_OUTPUT"
+          printf 'public_dir=%s\n' "${INPUT_PUBLIC_DIR:-${CPANEL_PUBLIC_DIR:-auto}}" >> "$GITHUB_OUTPUT"
+          printf 'cpanel_domain=%s\n' "${CPANEL_DOMAIN:-tervanoq.com}" >> "$GITHUB_OUTPUT"
+          printf 'health_path=%s\n' "${CPANEL_HEALTH_PATH:-/up}" >> "$GITHUB_OUTPUT"
+
+  rollback:
+    needs: production-config
+    uses: A1-CM/.github/.github/workflows/laravel-cpanel-rollback-reusable.yml@v1.0.11
+    with:
+      toolkit_repository: A1-CM/.github
+      toolkit_ref: v1.0.11
+      project_slug: tervanoq
+      app_url: ${{ needs.production-config.outputs.app_url }}
+      steps_back: ${{ inputs.steps_back }}
+      public_dir: ${{ needs.production-config.outputs.public_dir }}
+      cpanel_domain: ${{ needs.production-config.outputs.cpanel_domain }}
+      health_path: ${{ needs.production-config.outputs.health_path }}
+    secrets: inherit
