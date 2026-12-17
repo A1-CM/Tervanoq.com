@@ -3,29 +3,27 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
-# Laravel 4 specific
+# Laravel generated files
 bootstrap/compiled.php
-app/storage/
-
-# Laravel 5 & Lumen specific
 public/storage
 public/hot
-
-# Laravel 5 & Lumen specific with changed public path
+public/build
 public_html/storage
 public_html/hot
-
 storage/*.key
+storage/pail
 .env
+.env.*.local
+.env.backup
+.env.production
+auth.json
+
+# Local tools and test output
 Homestead.yaml
 Homestead.json
 /.vagrant
 .phpunit.result.cache
-/.phpunit.cache
-
-/public/build
-/storage/pail
-.env.backup
-.env.production
+.phpunit.cache
+database/*.sqlite
+coverage/
 .phpactor.json
-auth.json
