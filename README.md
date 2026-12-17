@@ -16,4 +16,4 @@ npm run dev
 
 ## Continuous deployment
 
-Pushes to `main` invoke the organization reusable Laravel cPanel deployment workflow, pinned to `A1-CM/.github@v1.0.11`. Configure the repository variables and secrets expected by that reusable workflow, including `APP_URL`, cPanel account variables, `CPANEL_ACCOUNT_B_API_TOKEN`, and `MAIL_HOST`. The workflow can also be started manually to select the cPanel document root behavior.
+Pushes to `main` use a configuration-only job to read `APP_URL`, `CPANEL_PUBLIC_DIR`, `CPANEL_DOMAIN`, `CPANEL_ALLOW_INDEX_REPLACE`, and `CPANEL_HEALTH_PATH` from the `production` GitHub environment. That job creates no deployment record; the next job preserves the organization reusable workflow call pinned to `A1-CM/.github@v1.0.11`. Create the `production` environment in repository settings and set those variables there. Keep the cPanel account variables and `CPANEL_ACCOUNT_B_API_TOKEN` / `MAIL_HOST` secrets at repository or organization scope because the pinned reusable workflow reads them directly. The workflow can also be started manually to select the cPanel document root behavior.
