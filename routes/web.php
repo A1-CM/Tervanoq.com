@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\GroqSiteAssistantController;
 use App\Http\Controllers\StripeCheckoutController;
 use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,10 @@ Route::get('/billing/checkout', StripeCheckoutController::class)
 
 Route::post('/stripe/webhook', StripeWebhookController::class)
     ->name('stripe.webhook');
+
+Route::post('/assistant/chat', GroqSiteAssistantController::class)
+    ->middleware('throttle:10,1')
+    ->name('assistant.chat');
 
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware(['guest', 'throttle:6,1'])

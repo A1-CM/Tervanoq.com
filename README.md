@@ -61,3 +61,9 @@ Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` from the same Stripe mode as
 Checkout associates the Stripe Customer and Subscription with the signed-in Tervanoq user. The webhook verifies Stripe signatures, ignores duplicate event IDs, stores subscription status, and records the latest invoice outcome. Apply the pending migrations before accepting live purchases. Keep the Stripe API key and webhook signing secret server-side; never add either to React or commit them.
 
 For production deployment, add the Stripe values to the existing `APP_ENV_EXTRA` secret without replacing its current settings. Use the sandbox key, sandbox Price IDs, and sandbox endpoint signing secret together while testing; configure the live values only when ready to accept live payments.
+
+## Public Groq assistant
+
+The homepage and anomaly demo include a first-party assistant that answers from curated public product and pricing facts. It does not read account data or save chat transcripts. Configure `GROQ_API_KEY` on the server. `GROQ_MODEL` is optional and defaults to `openai/gpt-oss-20b`. The key is only used for server requests to Groq and is never sent to the browser.
+
+For production deployment, add `GROQ_API_KEY` and, if desired, `GROQ_MODEL` to `APP_ENV_EXTRA`. The public chat endpoint is rate limited and returns a safe unavailable response when the key is not configured.

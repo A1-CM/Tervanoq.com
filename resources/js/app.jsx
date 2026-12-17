@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import AuthPage from './AuthPage.jsx';
 import CookieConsentBanner from './CookieConsentBanner.jsx';
 import BillingSuccess from './BillingSuccess.jsx';
+import SiteAssistant from './SiteAssistant.jsx';
 import StitchScreen from './stitchScreen.jsx';
 import '../css/app.css';
 
@@ -61,6 +62,7 @@ function App() {
         <>
             <StitchScreen key={screen.source} screen={screen} onNavigate={navigate} />
             {pathname === '/' && <CookieConsentBanner />}
+            <SiteAssistant />
         </>
     );
 }
