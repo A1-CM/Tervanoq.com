@@ -11,6 +11,7 @@ class StripeSubscription extends Model
         'user_id',
         'stripe_id',
         'stripe_customer_id',
+        'checkout_session_id',
         'stripe_price_id',
         'status',
         'quantity',

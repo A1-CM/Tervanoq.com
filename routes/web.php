@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\GroqSiteAssistantController;
@@ -14,6 +15,19 @@ Route::view('/anomaly-demo', 'app')->name('anomaly-demo');
 Route::view('/login', 'app')->name('login');
 Route::view('/register', 'app')->name('register');
 Route::view('/billing/success', 'app')->middleware('auth')->name('billing.success');
+Route::view('/dashboard', 'app')->middleware('auth')->name('dashboard');
+
+Route::get('/billing/subscriptions', [BillingController::class, 'subscriptions'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('billing.subscriptions');
+
+Route::get('/billing/checkout/status', [BillingController::class, 'checkoutStatus'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('billing.checkout.status');
+
+Route::post('/billing/portal', [BillingController::class, 'portal'])
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('billing.portal');
 
 Route::get('/billing/checkout', StripeCheckoutController::class)
     ->middleware(['auth', 'throttle:10,1'])

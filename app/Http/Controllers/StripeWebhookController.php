@@ -90,16 +90,47 @@ class StripeWebhookController
 
         $userId = data_get($session, 'client_reference_id') ?? data_get($session, 'metadata.user_id');
         $customerId = $this->stripeId($session['customer'] ?? null);
+        $checkoutSessionId = $session['id'] ?? null;
+        $subscriptionId = $this->stripeId($session['subscription'] ?? null);
 
-        if (! is_string($userId) || $userId === '' || ! $customerId) {
+        if (! is_string($userId) || $userId === '') {
             return;
         }
 
         $user = User::query()->find($userId);
 
-        if ($user && ! $user->stripe_customer_id) {
+        if (! $user) {
+            return;
+        }
+
+        if ($customerId && ! $user->stripe_customer_id) {
             $user->forceFill(['stripe_customer_id' => $customerId])->save();
         }
+
+        if (! is_string($checkoutSessionId) || ! str_starts_with($checkoutSessionId, 'cs_') || ! $subscriptionId) {
+            return;
+        }
+
+        $subscription = StripeSubscription::query()->firstOrNew(['stripe_id' => $subscriptionId]);
+
+        if ($subscription->exists && (int) $subscription->user_id !== (int) $user->getKey()) {
+            Log::warning('Stripe Checkout session matched a subscription owned by another local user.', [
+                'stripe_subscription_id' => $subscriptionId,
+            ]);
+
+            return;
+        }
+
+        $subscription->user_id = $user->getKey();
+        $subscription->stripe_customer_id = $customerId ?? $subscription->stripe_customer_id;
+        $subscription->checkout_session_id = $checkoutSessionId;
+
+        if (! $subscription->exists) {
+            $subscription->status = 'pending';
+            $subscription->quantity = 1;
+        }
+
+        $subscription->save();
     }
 
     private function handleSubscriptionChanged(array $subscription, string $eventType): void
