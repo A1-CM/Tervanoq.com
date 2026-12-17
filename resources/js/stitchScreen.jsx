@@ -165,6 +165,91 @@ export default function StitchScreen({ screen, onNavigate }) {
     }, [page]);
 
     useEffect(() => {
+        if (!page) return undefined;
+
+        const root = document.querySelector('.screen-root');
+        const nav = root?.querySelector('header nav[aria-label="Primary"]');
+        if (!root || !nav) return undefined;
+
+        const activeClasses = [
+            'bg-light-surface-container-lowest',
+            'text-light-primary',
+            'shadow-sm',
+        ];
+        const sectionLinks = Array.from(nav.querySelectorAll('a[href]'))
+            .map((anchor) => {
+                const destination = new URL(anchor.href, window.location.href);
+                if (destination.origin !== window.location.origin
+                    || destination.pathname !== window.location.pathname
+                    || !destination.hash) return null;
+
+                const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+                if (!target || !root.contains(target)) return null;
+
+                return {
+                    anchor,
+                    target,
+                    originalClasses: new Set(anchor.classList),
+                    originalCurrent: anchor.getAttribute('aria-current'),
+                };
+            })
+            .filter(Boolean);
+
+        if (!sectionLinks.length) return undefined;
+
+        let animationFrame = null;
+        const updateActiveLink = () => {
+            animationFrame = null;
+            const header = root.querySelector('header');
+            const activationLine = (header?.getBoundingClientRect().bottom ?? 0) + 8;
+            let activeTarget = null;
+            let activeTargetTop = Number.NEGATIVE_INFINITY;
+
+            sectionLinks.forEach(({ target }) => {
+                const top = target.getBoundingClientRect().top;
+                if (top <= activationLine && top > activeTargetTop) {
+                    activeTarget = target;
+                    activeTargetTop = top;
+                }
+            });
+
+            sectionLinks.forEach(({ anchor, target, originalClasses, originalCurrent }) => {
+                const isActive = target === activeTarget;
+
+                activeClasses.forEach((className) => {
+                    if (isActive || originalClasses.has(className)) anchor.classList.add(className);
+                    else anchor.classList.remove(className);
+                });
+
+                if (isActive) anchor.classList.remove('text-light-on-surface-variant');
+                else if (originalClasses.has('text-light-on-surface-variant')) {
+                    anchor.classList.add('text-light-on-surface-variant');
+                }
+
+                if (originalCurrent) anchor.setAttribute('aria-current', originalCurrent);
+                else if (isActive) anchor.setAttribute('aria-current', 'location');
+                else anchor.removeAttribute('aria-current');
+            });
+        };
+
+        const scheduleUpdate = () => {
+            if (animationFrame === null) {
+                animationFrame = window.requestAnimationFrame(updateActiveLink);
+            }
+        };
+
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        scheduleUpdate();
+
+        return () => {
+            window.removeEventListener('scroll', scheduleUpdate);
+            window.removeEventListener('resize', scheduleUpdate);
+            if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+        };
+    }, [page]);
+
+    useEffect(() => {
         if (!page || !window.location.hash) return;
 
         const targetId = decodeURIComponent(window.location.hash.slice(1));
