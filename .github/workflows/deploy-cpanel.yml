@@ -50,6 +50,17 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Build browser assets
+        working-directory: app
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+            npm run build
+          elif [ -f package.json ]; then
+            npm install --no-audit --no-fund
+            npm run build
+          fi
+
       - name: Install and test application
         working-directory: app
         run: |
@@ -63,17 +74,6 @@ jobs:
         env:
           PROJECT_ROOT: ${{ github.workspace }}/app
         run: python3 -m unittest discover -s scripts/tests -q
-
-      - name: Build browser assets
-        working-directory: app
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-            npm run build
-          elif [ -f package.json ]; then
-            npm install --no-audit --no-fund
-            npm run build
-          fi
 
       - name: Prepare production dependencies
         working-directory: app
