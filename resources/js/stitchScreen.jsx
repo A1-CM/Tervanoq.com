@@ -213,6 +213,9 @@ export default function StitchScreen({ screen, onNavigate }) {
 
         const success = root.querySelector('#contact-success');
         const resetButton = root.querySelector('#contact-reset');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const submitLabel = submitButton?.querySelector('[data-design-text-token="label-lg"]');
+        const originalSubmitText = submitLabel?.textContent || submitButton?.textContent || 'Send Message';
         const widget = root.querySelector('#contact-turnstile');
         const widgetStatus = root.querySelector('#contact-turnstile-status');
         const siteKey = state.turnstileSiteKey;
@@ -220,6 +223,7 @@ export default function StitchScreen({ screen, onNavigate }) {
         let formIsActive = !successOnLoad;
         let disposed = false;
         let widgetId = null;
+        let submitting = false;
         let script = document.getElementById('cloudflare-turnstile-api');
 
         if (successOnLoad && success) {
@@ -274,10 +278,15 @@ export default function StitchScreen({ screen, onNavigate }) {
 
         const handleReset = () => {
             form.reset();
+            if (csrfInput) csrfInput.value = state.csrf || '';
             form.hidden = false;
             if (success) success.hidden = true;
             if (errorBox) errorBox.hidden = true;
             formIsActive = true;
+            submitting = false;
+            if (submitButton) submitButton.disabled = false;
+            if (submitLabel) submitLabel.textContent = originalSubmitText;
+            form.removeAttribute('aria-busy');
 
             if (widgetStatus) {
                 widgetStatus.hidden = Boolean(siteKey);
@@ -292,10 +301,82 @@ export default function StitchScreen({ screen, onNavigate }) {
             });
         };
 
+        const handleSubmit = async (event) => {
+            event.preventDefault();
+            if (submitting) return;
+
+            submitting = true;
+            if (errorBox) {
+                errorBox.textContent = '';
+                errorBox.hidden = true;
+            }
+            if (submitButton) submitButton.disabled = true;
+            if (submitLabel) submitLabel.textContent = 'Sending…';
+            form.setAttribute('aria-busy', 'true');
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: new FormData(form),
+                    credentials: 'same-origin',
+                });
+                const payload = await response.json().catch(() => ({}));
+                if (disposed) return;
+
+                if (!response.ok) {
+                    const messages = Object.values(payload.errors || {})
+                        .flatMap((fieldMessages) => Array.isArray(fieldMessages) ? fieldMessages : [fieldMessages])
+                        .filter((message) => typeof message === 'string');
+                    const message = messages.length
+                        ? messages.join(' ')
+                        : payload.message || 'We could not send your message right now. Please try again.';
+
+                    if (errorBox) {
+                        errorBox.textContent = message;
+                        errorBox.hidden = false;
+                        errorBox.focus();
+                    }
+
+                    if (payload.errors?.turnstile && widgetId !== null && window.turnstile) {
+                        window.turnstile.reset(widgetId);
+                    }
+                    return;
+                }
+
+                if (success) {
+                    const successMessage = success.querySelector('p');
+                    if (successMessage && payload.message) successMessage.textContent = payload.message;
+                    form.hidden = true;
+                    success.hidden = false;
+                    success.focus();
+                }
+                formIsActive = false;
+            } catch {
+                if (!disposed && errorBox) {
+                    errorBox.textContent = 'We could not send your message right now. Please check your connection and try again.';
+                    errorBox.hidden = false;
+                    errorBox.focus();
+                }
+            } finally {
+                if (!disposed) {
+                    submitting = false;
+                    if (submitButton) submitButton.disabled = false;
+                    if (submitLabel) submitLabel.textContent = originalSubmitText;
+                    form.removeAttribute('aria-busy');
+                }
+            }
+        };
+
+        form.addEventListener('submit', handleSubmit);
         resetButton?.addEventListener('click', handleReset);
 
         return () => {
             disposed = true;
+            form.removeEventListener('submit', handleSubmit);
             resetButton?.removeEventListener('click', handleReset);
             script?.removeEventListener('load', handleScriptLoad);
             script?.removeEventListener('error', handleScriptError);
