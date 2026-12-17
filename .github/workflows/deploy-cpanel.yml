@@ -18,52 +18,92 @@ permissions:
   contents: read
 
 jobs:
-  production-config:
+  deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: production
-      deployment: false
-    outputs:
-      app_url: ${{ steps.config.outputs.app_url }}
-      public_dir: ${{ steps.config.outputs.public_dir }}
-      cpanel_domain: ${{ steps.config.outputs.cpanel_domain }}
-      allow_index_replace: ${{ steps.config.outputs.allow_index_replace }}
-      health_path: ${{ steps.config.outputs.health_path }}
+    concurrency:
+      group: cpanel-tervanoq-${{ vars.APP_URL || 'https://tervanoq.com' }}
+      cancel-in-progress: false
     steps:
-      - name: Read production environment variables
-        id: config
-        shell: bash
-        env:
-          APP_URL: ${{ vars.APP_URL }}
-          CPANEL_PUBLIC_DIR: ${{ vars.CPANEL_PUBLIC_DIR }}
-          CPANEL_DOMAIN: ${{ vars.CPANEL_DOMAIN }}
-          CPANEL_ALLOW_INDEX_REPLACE: ${{ vars.CPANEL_ALLOW_INDEX_REPLACE }}
-          CPANEL_HEALTH_PATH: ${{ vars.CPANEL_HEALTH_PATH }}
-          INPUT_PUBLIC_DIR: ${{ inputs.public_dir }}
-          INPUT_ALLOW_INDEX_REPLACE: ${{ inputs.allow_index_replace }}
-        run: |
-          printf 'app_url=%s\n' "${APP_URL:-https://tervanoq.com}" >> "$GITHUB_OUTPUT"
-          printf 'public_dir=%s\n' "${INPUT_PUBLIC_DIR:-${CPANEL_PUBLIC_DIR:-auto}}" >> "$GITHUB_OUTPUT"
-          printf 'cpanel_domain=%s\n' "${CPANEL_DOMAIN:-tervanoq.com}" >> "$GITHUB_OUTPUT"
-          printf 'health_path=%s\n' "${CPANEL_HEALTH_PATH:-/up}" >> "$GITHUB_OUTPUT"
+      - name: Check out Laravel application
+        uses: actions/checkout@v4
+        with:
+          path: app
 
-          if [ "$INPUT_ALLOW_INDEX_REPLACE" = "true" ] || [ "$CPANEL_ALLOW_INDEX_REPLACE" = "true" ]; then
-            echo 'allow_index_replace=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'allow_index_replace=false' >> "$GITHUB_OUTPUT"
+      - name: Check out deployment toolkit v1.0.11
+        uses: actions/checkout@v4
+        with:
+          repository: A1-CM/.github
+          ref: v1.0.11
+          token: ${{ secrets.TOOLKIT_READ_TOKEN || github.token }}
+          path: toolkit
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ vars.PHP_VERSION || '8.4' }}
+          extensions: mbstring, fileinfo, openssl, pdo_sqlite, sqlite3, pdo_mysql
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install and test application
+        working-directory: app
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          if [ -f .env.example ]; then cp .env.example .env; else touch .env; fi
+          php artisan key:generate --force
+          php artisan test
+
+      - name: Verify deployment toolkit
+        working-directory: toolkit
+        env:
+          PROJECT_ROOT: ${{ github.workspace }}/app
+        run: python3 -m unittest discover -s scripts/tests -q
+
+      - name: Build browser assets
+        working-directory: app
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+            npm run build
+          elif [ -f package.json ]; then
+            npm install --no-audit --no-fund
+            npm run build
           fi
 
-  deploy:
-    needs: production-config
-    uses: A1-CM/.github/.github/workflows/laravel-cpanel-reusable.yml@v1.0.11
-    with:
-      toolkit_repository: A1-CM/.github
-      toolkit_ref: v1.0.11
-      project_slug: tervanoq
-      project_name: Tervanoq
-      app_url: ${{ needs.production-config.outputs.app_url }}
-      public_dir: ${{ needs.production-config.outputs.public_dir }}
-      cpanel_domain: ${{ needs.production-config.outputs.cpanel_domain }}
-      allow_index_replace: ${{ needs.production-config.outputs.allow_index_replace == 'true' }}
-      health_path: ${{ needs.production-config.outputs.health_path }}
-    secrets: inherit
+      - name: Prepare production dependencies
+        working-directory: app
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --classmap-authoritative
+
+      - name: Install deployment client
+        run: python3 -m pip install requests
+
+      - name: Deploy through cPanel API
+        env:
+          PROJECT_ROOT: ${{ github.workspace }}/app
+          CPANEL_HOST: ${{ vars.CPANEL_ACCOUNT_B_HOST }}
+          CPANEL_USERNAME: ${{ vars.CPANEL_ACCOUNT_B_USERNAME }}
+          CPANEL_HOME: ${{ vars.CPANEL_ACCOUNT_B_HOME }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_ACCOUNT_B_API_TOKEN }}
+          PROJECT_SLUG: tervanoq
+          PROJECT_NAME: Tervanoq
+          APP_URL: ${{ vars.APP_URL || 'https://tervanoq.com' }}
+          CPANEL_DOMAIN: ${{ vars.CPANEL_DOMAIN || 'tervanoq.com' }}
+          CPANEL_PUBLIC_DIR: ${{ inputs.public_dir || vars.CPANEL_PUBLIC_DIR || 'auto' }}
+          CPANEL_ALLOW_INDEX_REPLACE: ${{ inputs.allow_index_replace || vars.CPANEL_ALLOW_INDEX_REPLACE == 'true' }}
+          CPANEL_HEALTH_PATH: ${{ vars.CPANEL_HEALTH_PATH || '/up' }}
+          CPANEL_DB_NAME: ${{ vars.CPANEL_DB_NAME }}
+          CPANEL_DB_USER: ${{ vars.CPANEL_DB_USER }}
+          DB_HOST: ${{ vars.DB_HOST }}
+          DB_PORT: ${{ vars.DB_PORT }}
+          MAIL_HOST: ${{ secrets.MAIL_HOST }}
+          MAIL_PORT: ${{ vars.MAIL_PORT }}
+          MAIL_SCHEME: ${{ vars.MAIL_SCHEME }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          APP_ENV_EXTRA: ${{ secrets.APP_ENV_EXTRA }}
+        run: python3 toolkit/scripts/deploy_cpanel.py

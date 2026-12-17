@@ -1,13 +1,14 @@
-name: Roll back Tervanoq on cPanel
+name: Roll back Tervanoq cPanel deployment
 
 on:
   workflow_dispatch:
     inputs:
       steps_back:
-        description: Previous activated release to restore (1–7)
+        description: Prior activated release to restore, from 1 to 7
         required: true
-        default: 1
-        type: number
+        default: '1'
+        type: choice
+        options: ['1', '2', '3', '4', '5', '6', '7']
       public_dir:
         description: auto, public_html, or a directory relative to cPanel home
         default: auto
@@ -17,42 +18,35 @@ permissions:
   contents: read
 
 jobs:
-  production-config:
+  rollback:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: production
-      deployment: false
-    outputs:
-      app_url: ${{ steps.config.outputs.app_url }}
-      public_dir: ${{ steps.config.outputs.public_dir }}
-      cpanel_domain: ${{ steps.config.outputs.cpanel_domain }}
-      health_path: ${{ steps.config.outputs.health_path }}
+    concurrency:
+      group: cpanel-tervanoq-${{ vars.APP_URL || 'https://tervanoq.com' }}
+      cancel-in-progress: false
     steps:
-      - name: Read production environment variables
-        id: config
-        shell: bash
-        env:
-          APP_URL: ${{ vars.APP_URL }}
-          CPANEL_PUBLIC_DIR: ${{ vars.CPANEL_PUBLIC_DIR }}
-          CPANEL_DOMAIN: ${{ vars.CPANEL_DOMAIN }}
-          CPANEL_HEALTH_PATH: ${{ vars.CPANEL_HEALTH_PATH }}
-          INPUT_PUBLIC_DIR: ${{ inputs.public_dir }}
-        run: |
-          printf 'app_url=%s\n' "${APP_URL:-https://tervanoq.com}" >> "$GITHUB_OUTPUT"
-          printf 'public_dir=%s\n' "${INPUT_PUBLIC_DIR:-${CPANEL_PUBLIC_DIR:-auto}}" >> "$GITHUB_OUTPUT"
-          printf 'cpanel_domain=%s\n' "${CPANEL_DOMAIN:-tervanoq.com}" >> "$GITHUB_OUTPUT"
-          printf 'health_path=%s\n' "${CPANEL_HEALTH_PATH:-/up}" >> "$GITHUB_OUTPUT"
+      - name: Check out deployment toolkit v1.0.11
+        uses: actions/checkout@v4
+        with:
+          repository: A1-CM/.github
+          ref: v1.0.11
+          token: ${{ secrets.TOOLKIT_READ_TOKEN || github.token }}
+          path: toolkit
 
-  rollback:
-    needs: production-config
-    uses: A1-CM/.github/.github/workflows/laravel-cpanel-rollback-reusable.yml@v1.0.11
-    with:
-      toolkit_repository: A1-CM/.github
-      toolkit_ref: v1.0.11
-      project_slug: tervanoq
-      app_url: ${{ needs.production-config.outputs.app_url }}
-      steps_back: ${{ inputs.steps_back }}
-      public_dir: ${{ needs.production-config.outputs.public_dir }}
-      cpanel_domain: ${{ needs.production-config.outputs.cpanel_domain }}
-      health_path: ${{ needs.production-config.outputs.health_path }}
-    secrets: inherit
+      - name: Install rollback client
+        run: python3 -m pip install requests
+
+      - name: Restore retained release
+        env:
+          CPANEL_HOST: ${{ vars.CPANEL_ACCOUNT_B_HOST }}
+          CPANEL_USERNAME: ${{ vars.CPANEL_ACCOUNT_B_USERNAME }}
+          CPANEL_HOME: ${{ vars.CPANEL_ACCOUNT_B_HOME }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_ACCOUNT_B_API_TOKEN }}
+          PROJECT_SLUG: tervanoq
+          APP_URL: ${{ vars.APP_URL || 'https://tervanoq.com' }}
+          CPANEL_DOMAIN: ${{ vars.CPANEL_DOMAIN || 'tervanoq.com' }}
+          CPANEL_PUBLIC_DIR: ${{ inputs.public_dir || vars.CPANEL_PUBLIC_DIR || 'auto' }}
+          CPANEL_HEALTH_PATH: ${{ vars.CPANEL_HEALTH_PATH || '/up' }}
+        run: python3 toolkit/scripts/deploy_cpanel.py --rollback ${{ inputs.steps_back }}
