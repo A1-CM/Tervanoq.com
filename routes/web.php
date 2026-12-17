@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\StripeCheckoutController;
+use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'app')->name('home');
@@ -10,6 +12,14 @@ Route::view('/anomaly-demo', 'app')->name('anomaly-demo');
 
 Route::view('/login', 'app')->name('login');
 Route::view('/register', 'app')->name('register');
+Route::view('/billing/success', 'app')->middleware('auth')->name('billing.success');
+
+Route::get('/billing/checkout', StripeCheckoutController::class)
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('billing.checkout');
+
+Route::post('/stripe/webhook', StripeWebhookController::class)
+    ->name('stripe.webhook');
 
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware(['guest', 'throttle:6,1'])

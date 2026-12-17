@@ -12,6 +12,21 @@ return [
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'prices' => [
+            'growth' => [
+                'month' => env('STRIPE_PRICE_GROWTH_MONTHLY'),
+                'year' => env('STRIPE_PRICE_GROWTH_YEARLY'),
+            ],
+            'scale' => [
+                'month' => env('STRIPE_PRICE_SCALE_MONTHLY'),
+                'year' => env('STRIPE_PRICE_SCALE_YEARLY'),
+            ],
+        ],
+    ],
+
     'contact' => [
         'recipient' => env('CONTACT_RECIPIENT', 'hello@tervanoq.com'),
     ],

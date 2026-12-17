@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -14,6 +15,7 @@ class User extends Authenticatable
         'email',
         'password',
         'google_id',
+        'stripe_customer_id',
     ];
 
     protected $hidden = [
@@ -27,5 +29,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function stripeSubscriptions(): HasMany
+    {
+        return $this->hasMany(StripeSubscription::class);
     }
 }

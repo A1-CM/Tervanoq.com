@@ -494,7 +494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-baseline gap-gutter-xs">
                 <span data-price-annual="$490" data-price-monthly="$610" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">$490</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+                <span data-billing-period data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month, billed annually</span>
               </div>
               <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
@@ -511,8 +511,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </li>
               </ul>
             </div>
-            <a href="#contact" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
-              <span data-design-text-token="label-lg">Start Growth Trial</span>
+            <a href="/billing/checkout?plan=growth&amp;interval=year" data-plan-checkout="growth" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Choose Growth</span>
             </a>
           </article>
 
@@ -526,7 +526,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">For high-velocity SRE teams preventing SLA breaches.</p>
               <div class="flex items-baseline gap-gutter-xs">
                 <span data-price-annual="$1,450" data-price-monthly="$1,810" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">$1,450</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+                <span data-billing-period data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month, billed annually</span>
               </div>
               <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
@@ -543,8 +543,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </li>
               </ul>
             </div>
-            <a href="#contact" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-              <span data-design-text-token="label-lg">Request Scale Demo</span>
+            <a href="/billing/checkout?plan=scale&amp;interval=year" data-plan-checkout="scale" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Choose Scale</span>
             </a>
           </article>
 
@@ -1209,6 +1209,17 @@ service:
     });
 
     // Pricing Billing Toggle
+    const updateCheckoutLinks = (mode) => {
+      const interval = mode === 'annual' ? 'year' : 'month';
+      document.querySelectorAll('[data-plan-checkout]').forEach((link) => {
+        const plan = link.getAttribute('data-plan-checkout');
+        link.href = `/billing/checkout?plan=${encodeURIComponent(plan)}&interval=${interval}`;
+      });
+      document.querySelectorAll('[data-billing-period]').forEach((period) => {
+        period.textContent = mode === 'annual' ? '/ month, billed annually' : '/ month, billed monthly';
+      });
+    };
+
     document.querySelectorAll('[data-billing-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-billing-btn');
@@ -1222,8 +1233,10 @@ service:
         document.querySelectorAll('[data-price-annual]').forEach((el) => {
           el.textContent = mode === 'annual' ? el.getAttribute('data-price-annual') : el.getAttribute('data-price-monthly');
         });
+        updateCheckoutLinks(mode);
       });
     });
+    updateCheckoutLinks(document.querySelector('[data-billing-btn][aria-pressed="true"]')?.getAttribute('data-billing-btn') || 'annual');
 
     // Creative Motion-Driven Customer Stories
     const STORIES = [

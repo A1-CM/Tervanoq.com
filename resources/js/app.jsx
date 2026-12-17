@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import AuthPage from './AuthPage.jsx';
 import CookieConsentBanner from './CookieConsentBanner.jsx';
+import BillingSuccess from './BillingSuccess.jsx';
 import StitchScreen from './stitchScreen.jsx';
 import '../css/app.css';
 
@@ -28,7 +29,9 @@ function App() {
         ? 'Sign in to Tervanoq'
         : pathname === '/register'
             ? 'Create your Tervanoq account'
-            : screen.title;
+            : pathname === '/billing/success'
+                ? 'Subscription confirmation — Tervanoq'
+                : screen.title;
 
     useEffect(() => {
         const handlePopState = () => setPathname(getPathname());
@@ -48,6 +51,10 @@ function App() {
 
     if (pathname === '/login' || pathname === '/register') {
         return <AuthPage mode={pathname.slice(1)} onNavigate={navigate} />;
+    }
+
+    if (pathname === '/billing/success') {
+        return <BillingSuccess onNavigate={navigate} />;
     }
 
     return (

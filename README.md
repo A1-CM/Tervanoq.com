@@ -36,3 +36,28 @@ CONTACT_RECIPIENT=hello@tervanoq.com
 Register `https://tervanoq.com/auth/google/callback` as an authorized redirect URI in the Google OAuth client. Configure the Cloudflare Turnstile widget for `tervanoq.com` and `www.tervanoq.com` if both hostnames serve the site. Contact messages are emailed through the deployment's existing mail configuration; delivery cannot succeed until that mail account is configured.
 
 The Google sign-in migration adds `google_id` to `users`. Apply pending Laravel migrations to the production database before enabling Google sign-in.
+
+## Stripe subscriptions
+
+The Growth and Scale cards start Stripe Checkout for authenticated users. Create four recurring USD Prices in Stripe and configure their Price IDs alongside the server-side API and webhook credentials:
+
+| Environment variable | Stripe price |
+| --- | --- |
+| `STRIPE_PRICE_GROWTH_MONTHLY` | Growth, $610 per month |
+| `STRIPE_PRICE_GROWTH_YEARLY` | Growth, $5,880 per year ($490 per month equivalent) |
+| `STRIPE_PRICE_SCALE_MONTHLY` | Scale, $1,810 per month |
+| `STRIPE_PRICE_SCALE_YEARLY` | Scale, $17,400 per year ($1,450 per month equivalent) |
+
+Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` from the same Stripe mode as those Prices. Register `https://tervanoq.com/stripe/webhook` in Stripe Workbench as an HTTPS webhook destination for **Your account**, using **Snapshot** payloads and these events:
+
+- `checkout.session.completed`
+- `customer.subscription.created`
+- `customer.subscription.updated`
+- `customer.subscription.deleted`
+- `invoice.paid`
+- `invoice.payment_failed`
+- `invoice.payment_action_required`
+
+Checkout associates the Stripe Customer and Subscription with the signed-in Tervanoq user. The webhook verifies Stripe signatures, ignores duplicate event IDs, stores subscription status, and records the latest invoice outcome. Apply the pending migrations before accepting live purchases. Keep the Stripe API key and webhook signing secret server-side; never add either to React or commit them.
+
+For production deployment, add the Stripe values to the existing `APP_ENV_EXTRA` secret without replacing its current settings. Use the sandbox key, sandbox Price IDs, and sandbox endpoint signing secret together while testing; configure the live values only when ready to accept live payments.
