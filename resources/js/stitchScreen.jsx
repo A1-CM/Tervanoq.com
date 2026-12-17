@@ -18,6 +18,7 @@ const attributeNames = {
     rowspan: 'rowSpan',
     srcset: 'srcSet',
     tabindex: 'tabIndex',
+    novalidate: 'noValidate',
 };
 
 const booleanAttributes = new Set([
@@ -26,6 +27,7 @@ const booleanAttributes = new Set([
     'disabled',
     'hidden',
     'multiple',
+    'novalidate',
     'required',
     'selected',
 ]);

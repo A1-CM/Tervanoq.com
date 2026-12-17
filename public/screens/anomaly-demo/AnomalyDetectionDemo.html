@@ -177,6 +177,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    input[aria-invalid="true"], select[aria-invalid="true"] {
+      border-color: #BA1A1A !important;
+      box-shadow: 0 0 0 1px #BA1A1A;
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -245,6 +249,134 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- Custom Anomaly & Incident Impact Calculator -->
+      <section id="custom-analysis" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin pb-section" aria-labelledby="calculator-title">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-sm">
+            <div class="max-w-3xl flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">INTERACTIVE SANDBOX · SAMPLE INPUTS</span>
+              <h2 id="calculator-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Calculate anomaly &amp; incident impact</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Edit a metric and incident assumptions to explore the results. Calculations run in this browser; this demo does not use live telemetry or send your inputs.</p>
+            </div>
+            <p id="calculator-result-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-light-on-surface-variant">Initial results use the DB Pool sample.</p>
+          </div>
+
+          <div class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <form id="calculator-form" novalidate class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <fieldset class="flex flex-col gap-gutter-md">
+                <legend data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-sm">Anomaly inputs</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">METRIC NAME</span>
+                    <input id="calc-metric-name" type="text" required value="PgBouncer wait queue (p99)" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">UNIT</span>
+                    <input id="calc-unit" type="text" required value="ms" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ANOMALY THRESHOLD (σ)</span>
+                    <input id="calc-threshold" type="number" min="0.000001" step="any" required value="3" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SEASONAL BASELINE</span>
+                    <input id="calc-baseline" type="number" step="any" required value="44" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">STANDARD DEVIATION</span>
+                    <input id="calc-standard-deviation" type="number" min="0.000001" step="any" required value="110" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OBSERVED VALUE</span>
+                    <input id="calc-observed" type="number" step="any" required value="418" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Quick anomaly thresholds">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">QUICK THRESHOLD</span>
+                  <button type="button" data-sensitivity="2.0" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">2.0σ</button>
+                  <button type="button" data-sensitivity="3.0" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm">3.0σ</button>
+                  <button type="button" data-sensitivity="4.0" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">4.0σ</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="flex flex-col gap-gutter-md">
+                <legend data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-sm">Incident impact assumptions</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RAW ALERTS</span>
+                    <input id="calc-raw-alerts" type="number" min="1" step="1" required value="1420" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CORRELATED INCIDENTS</span>
+                    <input id="calc-correlated-incidents" type="number" min="0" step="1" required value="1" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">INCIDENT DURATION (MINUTES)</span>
+                    <input id="calc-duration" type="number" min="0.01" step="any" required value="30" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ESTIMATED IMPACT PER MINUTE</span>
+                    <div class="flex gap-gutter-xs">
+                      <select id="calc-currency" aria-label="Impact currency" class="px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                        <option value="USD" selected>USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                      </select>
+                      <input id="calc-impact-rate" type="number" min="0" step="any" required value="100" aria-label="Estimated impact per minute in selected currency" class="min-w-0 w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">30 minutes and 100 per minute are illustrative, editable sample assumptions.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div id="calculator-errors" hidden role="alert" aria-live="assertive" class="p-gutter-md rounded bg-light-error-container text-light-on-error-container font-body text-body-sm"></div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">Calculate results</button>
+                <button id="calculator-reset" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">Reset to selected scenario</button>
+              </div>
+            </form>
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md" role="region" aria-label="Calculation results">
+              <div class="p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Anomaly analysis</span>
+                  <span id="calc-anomaly-status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-mono text-mono-sm">ANOMALY</span>
+                </div>
+                <p id="calc-result-context" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PgBouncer wait queue (p99) · observed 418 ms · baseline 44 ms</p>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Z-SCORE</span>
+                    <span id="calc-result-zscore" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-secondary tabular-nums">+3.40σ</span>
+                  </div>
+                  <div class="p-gutter-sm rounded bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SIGNED CHANGE</span>
+                    <span id="calc-result-deviation" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-on-surface tabular-nums">+374 ms</span>
+                  </div>
+                </div>
+                <p id="calc-result-threshold" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Absolute z-score is compared with the 3σ threshold.</p>
+              </div>
+
+              <div class="p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Incident impact estimate</span>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alerts reduced</span>
+                  <span id="calc-result-alerts" data-design-text-token="title-md" class="font-mono text-title-md text-light-primary tabular-nums">1,419</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alert reduction</span>
+                  <span id="calc-result-alert-percent" data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">99.93%</span>
+                </div>
+                <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ESTIMATED INCIDENT COST · ILLUSTRATIVE</span>
+                  <span id="calc-result-cost" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-on-surface tabular-nums">$3,000.00</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Duration × impact per minute; no currency conversion is applied.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Interactive Telemetry & Correlation Workspace -->
       <section class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin pb-section">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
@@ -260,13 +392,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span id="chart-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">checkout-api · PgBouncer Wait Queue (p99)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-gutter-sm">
-                  <!-- Sensitivity Controls -->
-                  <div class="inline-flex items-center rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs gap-gutter-xs" role="group" aria-label="Detection Sensitivity">
-                    <button type="button" data-sensitivity="2.0" class="px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">2.0σ</button>
-                    <button type="button" data-sensitivity="3.0" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm">3.0σ</button>
-                    <button type="button" data-sensitivity="4.0" class="px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">4.0σ</button>
-                  </div>
-                  <!-- Status Pill -->
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PRESET SCENARIO</span>
                   <span id="incident-status-badge" data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-mono text-mono-sm tabular-nums">
                     <span id="incident-status-text" data-design-text-token="mono-sm">ANOMALY +3.4σ</span>
                   </span>
@@ -314,7 +440,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <!-- Interactive Action Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
                   <span id="sensitivity-note" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
-                    Sensitivity: 3.0σ · 18m lead time before SLA breach
+                    Threshold: 3.0σ · calculate to refresh results
                   </span>
                   <div class="flex flex-wrap items-center gap-gutter-sm">
                     <button id="btn-remediate" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
@@ -550,6 +676,13 @@ commit: sha-9f41b2c</pre>
     const SCENARIOS = {
       db_pool: {
         title: 'checkout-api · PgBouncer Wait Queue (p99)',
+        metricName: 'PgBouncer wait queue (p99)',
+        unit: 'ms',
+        baselineValue: 44,
+        standardDeviation: 110,
+        observedValue: 418,
+        rawAlerts: 1420,
+        correlatedIncidents: 1,
         slaLabel: 'SLA THRESHOLD (250ms)',
         current: '418 ms',
         baseline: '44 ms',
@@ -569,6 +702,13 @@ commit: sha-9f41b2c</pre>
       },
       k8s_oom: {
         title: 'billing-worker · Pod RSS Memory Trajectory',
+        metricName: 'Pod RSS memory',
+        unit: 'GB',
+        baselineValue: 1.95,
+        standardDeviation: 0.4560975609756098,
+        observedValue: 3.82,
+        rawAlerts: 890,
+        correlatedIncidents: 1,
         slaLabel: 'OOMKILL LIMIT (4.0 GB)',
         current: '3.82 GB',
         baseline: '1.95 GB',
@@ -588,6 +728,13 @@ commit: sha-9f41b2c</pre>
       },
       cdn_latency: {
         title: 'edge-router · EU-Central Origin TTFB',
+        metricName: 'EU-Central origin TTFB',
+        unit: 'ms',
+        baselineValue: 62,
+        standardDeviation: 86.20689655172414,
+        observedValue: 312,
+        rawAlerts: 2140,
+        correlatedIncidents: 1,
         slaLabel: 'SLA THRESHOLD (180ms)',
         current: '312 ms',
         baseline: '62 ms',
@@ -610,6 +757,201 @@ commit: sha-9f41b2c</pre>
     let currentScenario = 'db_pool';
     let currentFilter = 'all';
     let remediated = false;
+
+    const calculatorForm = document.getElementById('calculator-form');
+    const calculatorInputIds = [
+      'calc-metric-name', 'calc-unit', 'calc-threshold', 'calc-baseline',
+      'calc-standard-deviation', 'calc-observed', 'calc-raw-alerts',
+      'calc-correlated-incidents', 'calc-duration', 'calc-impact-rate', 'calc-currency'
+    ];
+
+    function formatNumber(value, maximumFractionDigits = 2) {
+      return new Intl.NumberFormat(undefined, { maximumFractionDigits }).format(value);
+    }
+
+    function formatSigned(value) {
+      const sign = value > 0 ? '+' : value < 0 ? '−' : '';
+      return `${sign}${formatNumber(Math.abs(value))}`;
+    }
+
+    function formatZScore(value) {
+      const sign = value > 0 ? '+' : value < 0 ? '−' : '';
+      const magnitude = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(value));
+      return `${sign}${magnitude}`;
+    }
+
+    function syncSensitivityButtons() {
+      const threshold = Number(document.getElementById('calc-threshold').value);
+      document.querySelectorAll('[data-sensitivity]').forEach((button) => {
+        const active = Number(button.getAttribute('data-sensitivity')) === threshold;
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        button.className = active
+          ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm'
+          : 'px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface';
+      });
+    }
+
+    function markCalculatorDirty() {
+      document.getElementById('calculator-errors').hidden = true;
+      calculatorInputIds.forEach((id) => document.getElementById(id).removeAttribute('aria-invalid'));
+      document.getElementById('calculator-result-status').textContent = 'Inputs changed; results below show the last calculation. Calculate to refresh.';
+      syncSensitivityButtons();
+    }
+
+    function loadCalculatorPreset(scenarioKey, options = {}) {
+      const scenario = SCENARIOS[scenarioKey];
+      document.getElementById('calc-metric-name').value = scenario.metricName;
+      document.getElementById('calc-unit').value = scenario.unit;
+      document.getElementById('calc-baseline').value = scenario.baselineValue;
+      document.getElementById('calc-standard-deviation').value = scenario.standardDeviation;
+      document.getElementById('calc-observed').value = scenario.observedValue;
+      document.getElementById('calc-raw-alerts').value = scenario.rawAlerts;
+      document.getElementById('calc-correlated-incidents').value = scenario.correlatedIncidents;
+      document.getElementById('calc-duration').value = 30;
+      document.getElementById('calc-impact-rate').value = 100;
+      if (options.resetThreshold) document.getElementById('calc-threshold').value = 3;
+      if (options.resetCurrency) document.getElementById('calc-currency').value = 'USD';
+
+      markCalculatorDirty();
+      document.getElementById('calculator-result-status').textContent = options.markDirty === false
+        ? 'Initial results use the DB Pool sample.'
+        : `Inputs loaded from ${scenario.metricName}; calculate to refresh results.`;
+    }
+
+    function readCalculatorValues() {
+      const errors = [];
+      let firstInvalid = null;
+      const readNumber = (id, label) => {
+        const input = document.getElementById(id);
+        const rawValue = input.value.trim();
+        const value = Number(rawValue);
+        if (!rawValue || !Number.isFinite(value)) {
+          errors.push(`${label} must be a valid number.`);
+          input.setAttribute('aria-invalid', 'true');
+          firstInvalid ||= input;
+          return null;
+        }
+        return value;
+      };
+      const metricName = document.getElementById('calc-metric-name').value.trim();
+      const unit = document.getElementById('calc-unit').value.trim();
+      if (!metricName) {
+        errors.push('Metric name is required.');
+        document.getElementById('calc-metric-name').setAttribute('aria-invalid', 'true');
+        firstInvalid ||= document.getElementById('calc-metric-name');
+      }
+      if (!unit) {
+        errors.push('Unit is required.');
+        document.getElementById('calc-unit').setAttribute('aria-invalid', 'true');
+        firstInvalid ||= document.getElementById('calc-unit');
+      }
+
+      const baseline = readNumber('calc-baseline', 'Seasonal baseline');
+      const standardDeviation = readNumber('calc-standard-deviation', 'Standard deviation');
+      const observed = readNumber('calc-observed', 'Observed value');
+      const threshold = readNumber('calc-threshold', 'Anomaly threshold');
+      const rawAlerts = readNumber('calc-raw-alerts', 'Raw alerts');
+      const correlatedIncidents = readNumber('calc-correlated-incidents', 'Correlated incidents');
+      const duration = readNumber('calc-duration', 'Incident duration');
+      const impactRate = readNumber('calc-impact-rate', 'Estimated impact per minute');
+      const validate = (condition, id, message) => {
+        if (condition) return;
+        errors.push(message);
+        const input = document.getElementById(id);
+        input.setAttribute('aria-invalid', 'true');
+        firstInvalid ||= input;
+      };
+
+      if (standardDeviation !== null) validate(standardDeviation > 0, 'calc-standard-deviation', 'Standard deviation must be greater than zero.');
+      if (threshold !== null) validate(threshold > 0, 'calc-threshold', 'Anomaly threshold must be greater than zero.');
+      if (rawAlerts !== null) validate(Number.isSafeInteger(rawAlerts) && rawAlerts > 0, 'calc-raw-alerts', 'Raw alerts must be a positive whole number within the safe numeric range.');
+      if (correlatedIncidents !== null) {
+        validate(Number.isSafeInteger(correlatedIncidents) && correlatedIncidents >= 0, 'calc-correlated-incidents', 'Correlated incidents must be a nonnegative whole number within the safe numeric range.');
+        if (rawAlerts !== null) validate(correlatedIncidents <= rawAlerts, 'calc-correlated-incidents', 'Correlated incidents cannot exceed raw alerts.');
+      }
+      if (duration !== null) validate(duration > 0, 'calc-duration', 'Incident duration must be greater than zero.');
+      if (impactRate !== null) validate(impactRate >= 0, 'calc-impact-rate', 'Estimated impact per minute cannot be negative.');
+
+      const currency = document.getElementById('calc-currency').value;
+      validate(['USD', 'EUR', 'GBP'].includes(currency), 'calc-currency', 'Choose USD, EUR, or GBP.');
+      return {
+        errors,
+        firstInvalid,
+        values: { metricName, unit, baseline, standardDeviation, observed, threshold, rawAlerts, correlatedIncidents, duration, impactRate, currency }
+      };
+    }
+
+    function calculateResults() {
+      const errorBox = document.getElementById('calculator-errors');
+      const { errors, firstInvalid, values } = readCalculatorValues();
+      if (errors.length) {
+        errorBox.textContent = errors.join(' ');
+        errorBox.hidden = false;
+        document.getElementById('calculator-result-status').textContent = 'Results were not updated. Correct the highlighted inputs and calculate again.';
+        firstInvalid?.focus();
+        return false;
+      }
+
+      errorBox.hidden = true;
+      calculatorInputIds.forEach((id) => document.getElementById(id).removeAttribute('aria-invalid'));
+      const { metricName, unit, baseline, standardDeviation, observed, threshold, rawAlerts, correlatedIncidents, duration, impactRate, currency } = values;
+      const deviation = observed - baseline;
+      const zScore = deviation / standardDeviation;
+      const isAnomaly = Math.abs(zScore) >= threshold;
+      const direction = zScore > 0 ? 'HIGH' : zScore < 0 ? 'LOW' : 'NO';
+      const alertsReduced = rawAlerts - correlatedIncidents;
+      const reductionPercent = (alertsReduced / rawAlerts) * 100;
+      const estimatedCost = duration * impactRate;
+      const zScoreLabel = `${formatZScore(zScore)}σ`;
+      if (!Number.isFinite(deviation) || !Number.isFinite(zScore)) {
+        errorBox.textContent = 'The anomaly calculation exceeded the numeric range. Adjust the baseline, observed value, or standard deviation.';
+        errorBox.hidden = false;
+        ['calc-baseline', 'calc-standard-deviation', 'calc-observed'].forEach((id) => document.getElementById(id).setAttribute('aria-invalid', 'true'));
+        document.getElementById('calculator-result-status').textContent = 'Results were not updated because the anomaly calculation exceeded the numeric range.';
+        document.getElementById('calc-observed').focus();
+        return false;
+      }
+      if (!Number.isFinite(estimatedCost)) {
+        errorBox.textContent = 'The incident cost estimate exceeded the numeric range. Reduce the duration or impact per minute.';
+        errorBox.hidden = false;
+        ['calc-duration', 'calc-impact-rate'].forEach((id) => document.getElementById(id).setAttribute('aria-invalid', 'true'));
+        document.getElementById('calculator-result-status').textContent = 'Results were not updated because the incident cost exceeded the numeric range.';
+        document.getElementById('calc-impact-rate').focus();
+        return false;
+      }
+      const statusBadge = document.getElementById('calc-anomaly-status');
+
+      statusBadge.textContent = isAnomaly ? `${direction} ANOMALY` : 'WITHIN THRESHOLD';
+      statusBadge.className = isAnomaly
+        ? 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-mono text-mono-sm'
+        : 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-primary border border-light-outline-variant font-mono text-mono-sm';
+      document.getElementById('calc-result-context').textContent = `${metricName} · observed ${formatNumber(observed)} ${unit} · baseline ${formatNumber(baseline)} ${unit}`;
+      document.getElementById('calc-result-zscore').textContent = zScoreLabel;
+      document.getElementById('calc-result-deviation').textContent = `${formatSigned(deviation)} ${unit}`;
+      document.getElementById('calc-result-threshold').textContent = `Absolute z-score ${formatNumber(Math.abs(zScore))}σ ${isAnomaly ? 'meets or exceeds' : 'is below'} the ${formatNumber(threshold)}σ threshold.`;
+      document.getElementById('calc-result-alerts').textContent = formatNumber(alertsReduced, 0);
+      document.getElementById('calc-result-alert-percent').textContent = `${formatNumber(reductionPercent)}%`;
+      document.getElementById('calc-result-cost').textContent = new Intl.NumberFormat(undefined, {
+        style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2
+      }).format(estimatedCost);
+      document.getElementById('calculator-result-status').textContent = `Calculated locally. ${metricName}: ${isAnomaly ? `${direction.toLowerCase()} anomaly at ${zScoreLabel}` : 'within the selected threshold'}.`;
+      document.getElementById('sensitivity-note').textContent = `Threshold: ${formatNumber(threshold)}σ · ${isAnomaly ? 'anomaly detected' : 'within threshold'}`;
+      syncSensitivityButtons();
+      return true;
+    }
+
+    calculatorForm.addEventListener('input', (event) => {
+      markCalculatorDirty();
+      if (event.target.id === 'calc-threshold') syncSensitivityButtons();
+    });
+    calculatorForm.addEventListener('change', markCalculatorDirty);
+    calculatorForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      calculateResults();
+    });
+    document.getElementById('calculator-reset').addEventListener('click', () => {
+      loadCalculatorPreset(currentScenario, { resetThreshold: true, resetCurrency: true });
+    });
 
     function renderScenario() {
       const s = SCENARIOS[currentScenario];
@@ -690,6 +1032,7 @@ commit: sha-9f41b2c</pre>
             ? 'px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change'
             : 'px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change';
         });
+        loadCalculatorPreset(currentScenario);
         renderScenario();
       });
     });
@@ -698,14 +1041,9 @@ commit: sha-9f41b2c</pre>
     document.querySelectorAll('[data-sensitivity]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-sensitivity');
-        const leadMap = { '2.0': '24m', '3.0': '18m', '4.0': '11m' };
-        document.getElementById('sensitivity-note').textContent = `Sensitivity: ${val}σ · ${leadMap[val]} lead time before SLA breach`;
-        document.querySelectorAll('[data-sensitivity]').forEach((b) => {
-          const active = b.getAttribute('data-sensitivity') === val;
-          b.className = active
-            ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm'
-            : 'px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface';
-        });
+        document.getElementById('calc-threshold').value = val;
+        markCalculatorDirty();
+        document.getElementById('sensitivity-note').textContent = `Threshold: ${val}σ · calculate to refresh results`;
       });
     });
 
@@ -749,7 +1087,9 @@ commit: sha-9f41b2c</pre>
       });
     });
 
+    loadCalculatorPreset(currentScenario, { resetThreshold: true, resetCurrency: true, markDirty: false });
     renderScenario();
+    calculateResults();
   </script>
 
 
