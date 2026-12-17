@@ -1,4 +1,5 @@
 import React from 'react';
+import { FcGoogle } from 'react-icons/fc';
 
 function BrandMark() {
     return (
@@ -25,6 +26,7 @@ export default function AuthPage({ mode, onNavigate }) {
     const nameError = errors.name?.[0];
     const passwordError = errors.password?.[0];
     const confirmError = errors.password_confirmation?.[0];
+    const googleError = errors.google?.[0];
 
     function navigateTo(path) {
         return (event) => {
@@ -110,8 +112,20 @@ export default function AuthPage({ mode, onNavigate }) {
                                     ? 'Set up your Tervanoq workspace access.'
                                     : 'Sign in to continue to your observability workspace.'}
                             </p>
+                            <FieldError id="google-error" message={googleError} />
 
-                            <form method="post" action={isRegister ? '/register' : '/login'} className="mt-gutter-xl space-y-gutter-md">
+                            <a href="/auth/google/redirect" className="mt-gutter-xl inline-flex w-full items-center justify-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                                <FcGoogle size={20} aria-hidden="true" />
+                                Continue with Google
+                            </a>
+
+                            <div className="mt-gutter-lg flex items-center gap-gutter-md text-light-on-surface-variant" aria-hidden="true">
+                                <span className="h-px flex-1 bg-light-outline-variant" />
+                                <span className="font-mono text-mono-sm">OR USE EMAIL</span>
+                                <span className="h-px flex-1 bg-light-outline-variant" />
+                            </div>
+
+                            <form method="post" action={isRegister ? '/register' : '/login'} className="mt-gutter-lg space-y-gutter-md">
                                 <input type="hidden" name="_token" value={context.csrf || ''} />
 
                                 {isRegister && (

@@ -12,8 +12,13 @@
             'old' => [
                 'name' => old('name'),
                 'email' => old('email'),
+                'company' => old('company'),
+                'topic' => old('topic'),
+                'message' => old('message'),
             ],
             'csrf' => csrf_token(),
+            'contactSubmitted' => session('contact_submitted', false),
+            'turnstileSiteKey' => config('services.turnstile.site_key'),
         ]);
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

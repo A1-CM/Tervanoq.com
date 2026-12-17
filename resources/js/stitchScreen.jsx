@@ -177,6 +177,130 @@ export default function StitchScreen({ screen, onNavigate }) {
         if (!page) return undefined;
 
         const root = document.querySelector('.screen-root');
+        const form = root?.querySelector('#contact-form');
+        if (!root || !form) return undefined;
+
+        const state = window.TERVANOQ_AUTH || {};
+        const old = state.old || {};
+        const fields = {
+            name: root.querySelector('#contact-name'),
+            email: root.querySelector('#contact-email'),
+            company: root.querySelector('#contact-company'),
+            topic: root.querySelector('#contact-topic'),
+            message: root.querySelector('#contact-message'),
+        };
+
+        Object.entries(fields).forEach(([name, field]) => {
+            if (field && old[name] !== null && old[name] !== undefined) field.value = old[name];
+        });
+
+        const csrfInput = form.querySelector('input[name="_token"]');
+        if (csrfInput) csrfInput.value = state.csrf || '';
+
+        const errorBox = root.querySelector('#contact-errors');
+        const errorMessages = ['name', 'email', 'company', 'topic', 'message', 'turnstile', 'contact']
+            .flatMap((key) => state.errors?.[key] || []);
+        if (errorBox && errorMessages.length) {
+            errorBox.textContent = errorMessages.join(' ');
+            errorBox.hidden = false;
+        }
+
+        const success = root.querySelector('#contact-success');
+        const resetButton = root.querySelector('#contact-reset');
+        const widget = root.querySelector('#contact-turnstile');
+        const widgetStatus = root.querySelector('#contact-turnstile-status');
+        const siteKey = state.turnstileSiteKey;
+        const successOnLoad = Boolean(state.contactSubmitted);
+        let formIsActive = !successOnLoad;
+        let disposed = false;
+        let widgetId = null;
+        let script = document.getElementById('cloudflare-turnstile-api');
+
+        if (successOnLoad && success) {
+            form.hidden = true;
+            success.hidden = false;
+            if (errorBox) errorBox.hidden = true;
+        }
+
+        const showWidgetStatus = (message) => {
+            if (!widgetStatus) return;
+            widgetStatus.textContent = message;
+            widgetStatus.hidden = false;
+        };
+
+        const renderWidget = () => {
+            if (disposed || !formIsActive || widgetId !== null || !window.turnstile || !widget || !siteKey) return;
+
+            try {
+                widgetId = window.turnstile.render(widget, {
+                    sitekey: siteKey,
+                    action: 'contact',
+                    theme: 'light',
+                    size: 'flexible',
+                    'error-callback': () => showWidgetStatus('The security check could not load. Please check your connection and try again.'),
+                });
+                if (widgetStatus) widgetStatus.hidden = true;
+            } catch {
+                showWidgetStatus('The security check could not load. Please refresh the page and try again.');
+            }
+        };
+
+        const handleScriptLoad = () => renderWidget();
+        const handleScriptError = () => showWidgetStatus('The security check could not load. Please check your connection and try again.');
+
+        if (!siteKey) {
+            if (widget) widget.hidden = true;
+            showWidgetStatus('Secure verification is not configured yet. Please email hello@tervanoq.com.');
+        } else {
+            if (!script) {
+                script = document.createElement('script');
+                script.id = 'cloudflare-turnstile-api';
+                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                script.async = true;
+                script.defer = true;
+                document.head.appendChild(script);
+            }
+
+            script.addEventListener('load', handleScriptLoad);
+            script.addEventListener('error', handleScriptError);
+            renderWidget();
+        }
+
+        const handleReset = () => {
+            form.reset();
+            form.hidden = false;
+            if (success) success.hidden = true;
+            if (errorBox) errorBox.hidden = true;
+            formIsActive = true;
+
+            if (widgetStatus) {
+                widgetStatus.hidden = Boolean(siteKey);
+                widgetStatus.textContent = siteKey
+                    ? ''
+                    : 'Secure verification is not configured yet. Please email hello@tervanoq.com.';
+            }
+
+            window.requestAnimationFrame(() => {
+                if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+                else renderWidget();
+            });
+        };
+
+        resetButton?.addEventListener('click', handleReset);
+
+        return () => {
+            disposed = true;
+            resetButton?.removeEventListener('click', handleReset);
+            script?.removeEventListener('load', handleScriptLoad);
+            script?.removeEventListener('error', handleScriptError);
+            if (widgetId !== null && window.turnstile) window.turnstile.remove(widgetId);
+        };
+    }, [page]);
+
+    useEffect(() => {
+        if (!page) return undefined;
+
+        const root = document.querySelector('.screen-root');
         const nav = root?.querySelector('header nav[aria-label="Primary"]');
         if (!root || !nav) return undefined;
 
