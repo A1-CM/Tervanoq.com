@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import AuthPage from './AuthPage.jsx';
 import StitchScreen from './stitchScreen.jsx';
 import '../css/app.css';
 
@@ -22,6 +23,11 @@ function getPathname() {
 function App() {
     const [pathname, setPathname] = useState(getPathname);
     const screen = pathname === '/anomaly-demo' ? screens.anomaly : screens.home;
+    const title = pathname === '/login'
+        ? 'Sign in to Tervanoq'
+        : pathname === '/register'
+            ? 'Create your Tervanoq account'
+            : screen.title;
 
     useEffect(() => {
         const handlePopState = () => setPathname(getPathname());
@@ -30,13 +36,17 @@ function App() {
     }, []);
 
     useEffect(() => {
-        document.title = screen.title;
-    }, [screen.title]);
+        document.title = title;
+    }, [title]);
 
     function navigate(path, search, hash) {
         window.history.pushState({}, '', `${path}${search}${hash}`);
         setPathname(path);
         if (!hash) window.scrollTo(0, 0);
+    }
+
+    if (pathname === '/login' || pathname === '/register') {
+        return <AuthPage mode={pathname.slice(1)} onNavigate={navigate} />;
     }
 
     return <StitchScreen key={screen.source} screen={screen} onNavigate={navigate} />;

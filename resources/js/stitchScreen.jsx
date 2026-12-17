@@ -165,6 +165,15 @@ export default function StitchScreen({ screen, onNavigate }) {
     }, [page]);
 
     useEffect(() => {
+        if (!page || !window.TERVANOQ_AUTH?.user) return;
+
+        const accountLabel = document.querySelector(
+            '.screen-root header [data-component-id="button-tertiary"] [data-design-text-token="label-lg"]',
+        );
+        if (accountLabel) accountLabel.textContent = 'Account';
+    }, [page]);
+
+    useEffect(() => {
         if (!page) return undefined;
 
         const root = document.querySelector('.screen-root');
@@ -265,7 +274,7 @@ export default function StitchScreen({ screen, onNavigate }) {
 
         const destination = new URL(anchor.href, window.location.href);
         if (destination.origin !== window.location.origin) return;
-        if (!['/', '/anomaly-demo'].includes(destination.pathname)) return;
+        if (!['/', '/anomaly-demo', '/login', '/register'].includes(destination.pathname)) return;
         if (destination.pathname === window.location.pathname) return;
 
         event.preventDefault();

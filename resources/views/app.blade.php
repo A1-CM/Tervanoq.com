@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Tervanoq') }}</title>
+    <script>
+        window.TERVANOQ_AUTH = @js([
+            'user' => auth()->user()?->only(['name', 'email']),
+            'errors' => $errors->getMessages(),
+            'old' => [
+                'name' => old('name'),
+                'email' => old('email'),
+            ],
+            'csrf' => csrf_token(),
+        ]);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
