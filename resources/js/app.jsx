@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import AuthPage from './AuthPage.jsx';
+import CookieConsentBanner from './CookieConsentBanner.jsx';
 import StitchScreen from './stitchScreen.jsx';
 import '../css/app.css';
 
@@ -49,7 +50,12 @@ function App() {
         return <AuthPage mode={pathname.slice(1)} onNavigate={navigate} />;
     }
 
-    return <StitchScreen key={screen.source} screen={screen} onNavigate={navigate} />;
+    return (
+        <>
+            <StitchScreen key={screen.source} screen={screen} onNavigate={navigate} />
+            {pathname === '/' && <CookieConsentBanner />}
+        </>
+    );
 }
 
 createRoot(document.getElementById('app')).render(<App />);
