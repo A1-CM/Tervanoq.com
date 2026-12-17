@@ -1,0 +1,202 @@
+import React, { useEffect, useState } from 'react';
+
+const attributeNames = {
+    class: 'className',
+    for: 'htmlFor',
+    viewbox: 'viewBox',
+    'stroke-width': 'strokeWidth',
+    'stroke-linecap': 'strokeLinecap',
+    'stroke-dasharray': 'strokeDasharray',
+    'font-family': 'fontFamily',
+    'font-size': 'fontSize',
+    charset: 'charSet',
+    crossorigin: 'crossOrigin',
+    autocomplete: 'autoComplete',
+    autofocus: 'autoFocus',
+    maxlength: 'maxLength',
+    colspan: 'colSpan',
+    rowspan: 'rowSpan',
+    srcset: 'srcSet',
+    tabindex: 'tabIndex',
+};
+
+const booleanAttributes = new Set([
+    'autofocus',
+    'checked',
+    'disabled',
+    'hidden',
+    'multiple',
+    'required',
+    'selected',
+]);
+
+function toReactStyle(styleText) {
+    return styleText.split(';').reduce((style, declaration) => {
+        const separator = declaration.indexOf(':');
+        if (separator < 0) return style;
+
+        const property = declaration.slice(0, separator).trim();
+        const value = declaration.slice(separator + 1).trim();
+        if (!property || !value) return style;
+
+        const reactProperty = property.startsWith('--')
+            ? property
+            : property.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+
+        style[reactProperty] = value;
+        return style;
+    }, {});
+}
+
+function routeHref(href) {
+    if (href.startsWith('../anomaly-demo/')) {
+        return `/anomaly-demo${href.includes('#') ? href.slice(href.indexOf('#')) : ''}`;
+    }
+
+    if (href.startsWith('../tervanoq-home-centered/')) {
+        return `/${href.includes('#') ? href.slice(href.indexOf('#')) : ''}`;
+    }
+
+    return href;
+}
+
+function toReactNode(node, key) {
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+    const tagName = node.tagName.toLowerCase();
+    if (tagName === 'script') return null;
+
+    const props = {};
+    for (const attribute of node.attributes) {
+        const sourceName = attribute.name.toLowerCase();
+        let name = attributeNames[sourceName] || sourceName;
+
+        if (sourceName === 'style') {
+            props.style = toReactStyle(attribute.value);
+            continue;
+        }
+
+        if (sourceName === 'href') {
+            props.href = routeHref(attribute.value);
+            continue;
+        }
+
+        if (node.tagName === 'INPUT' && sourceName === 'value') {
+            props.defaultValue = attribute.value;
+            continue;
+        }
+
+        if (node.tagName === 'OPTION' && sourceName === 'selected') {
+            continue;
+        }
+
+        props[name] = booleanAttributes.has(sourceName) ? true : attribute.value;
+    }
+
+    if (tagName === 'select') {
+        const selected = node.querySelector('option[selected]');
+        if (selected) props.defaultValue = selected.value;
+    }
+
+    const children = Array.from(node.childNodes).map((child, index) =>
+        toReactNode(child, `${key}.${index}`),
+    ).filter((child) => child !== null);
+
+    return React.createElement(tagName, { ...props, key }, ...children);
+}
+
+function parseScreenDocument(source) {
+    const documentSource = new DOMParser().parseFromString(source, 'text/html');
+    const body = documentSource.body;
+    const scripts = Array.from(body.querySelectorAll('script'))
+        .map((script) => script.textContent)
+        .filter((script) => script.trim());
+
+    return {
+        bodyClassName: body.className,
+        styles: Array.from(documentSource.head.querySelectorAll('style'))
+            .map((style) => style.textContent)
+            .filter(Boolean),
+        scripts,
+        children: Array.from(body.childNodes)
+            .map((node, index) => toReactNode(node, String(index)))
+            .filter((node) => node !== null),
+    };
+}
+
+export default function StitchScreen({ screen, onNavigate }) {
+    const [page, setPage] = useState(null);
+    const [error, setError] = useState(false);
+
+    useEffect(() => {
+        let active = true;
+        setPage(null);
+        setError(false);
+
+        fetch(screen.source)
+            .then((response) => {
+                if (!response.ok) throw new Error(`Screen request failed: ${response.status}`);
+                return response.text();
+            })
+            .then((source) => {
+                if (active) setPage(parseScreenDocument(source));
+            })
+            .catch(() => {
+                if (active) setError(true);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [screen.source]);
+
+    useEffect(() => {
+        if (!page) return undefined;
+
+        const injectedScripts = page.scripts.map((source) => {
+            const script = document.createElement('script');
+            script.textContent = `(() => {\n${source}\n})();`;
+            document.body.appendChild(script);
+            return script;
+        });
+
+        return () => injectedScripts.forEach((script) => script.remove());
+    }, [page]);
+
+    useEffect(() => {
+        if (!page || !window.location.hash) return;
+
+        const targetId = decodeURIComponent(window.location.hash.slice(1));
+        window.requestAnimationFrame(() => {
+            document.getElementById(targetId)?.scrollIntoView();
+        });
+    }, [page]);
+
+    function handleClick(event) {
+        const anchor = event.target.closest('a[href]');
+        if (!anchor || anchor.target || event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const destination = new URL(anchor.href, window.location.href);
+        if (destination.origin !== window.location.origin) return;
+        if (!['/', '/anomaly-demo'].includes(destination.pathname)) return;
+        if (destination.pathname === window.location.pathname) return;
+
+        event.preventDefault();
+        onNavigate(destination.pathname, destination.search, destination.hash);
+    }
+
+    if (error) {
+        return <main className="screen-error">The selected Tervanoq screen could not be loaded.</main>;
+    }
+
+    if (!page) return <div className="screen-loading" aria-label="Loading Tervanoq screen" />;
+
+    return (
+        <div className={`screen-root ${page.bodyClassName}`} onClick={handleClick}>
+            {page.styles.map((style, index) => <style key={`screen-style-${index}`}>{style}</style>)}
+            {page.children}
+        </div>
+    );
+}

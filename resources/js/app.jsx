@@ -1,22 +1,45 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import StitchScreen from './stitchScreen.jsx';
 import '../css/app.css';
 
+const screens = {
+    home: {
+        title: 'Tervanoq — AI Observability, Anomaly Detection & Incident Intelligence',
+        source: '/screens/tervanoq-home-centered/TervanoqHomeCentered.html',
+    },
+    anomaly: {
+        title: 'Tervanoq — Anomaly Detection & Product Demo',
+        source: '/screens/anomaly-demo/AnomalyDetectionDemo.html',
+    },
+};
+
+function getPathname() {
+    const pathname = window.location.pathname.replace(/\/+$/, '');
+    return pathname || '/';
+}
+
 function App() {
-    return (
-        <main className="welcome">
-            <div className="welcome__topline"><span className="status-dot" /> TERVANOQ · AI OBSERVABILITY</div>
-            <section className="welcome__content">
-                <p className="eyebrow">Operational clarity, from the first signal</p>
-                <h1>See the signal.<br /><em>Resolve with confidence.</em></h1>
-                <p className="welcome__summary">
-                    Tervanoq brings service health, anomaly detection, and incident context into one calm workspace.
-                </p>
-                <div className="welcome__status"><span className="status-dot" /> Platform foundation is ready</div>
-            </section>
-            <footer>Built for the teams who keep systems moving.</footer>
-        </main>
-    );
+    const [pathname, setPathname] = useState(getPathname);
+    const screen = pathname === '/anomaly-demo' ? screens.anomaly : screens.home;
+
+    useEffect(() => {
+        const handlePopState = () => setPathname(getPathname());
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
+
+    useEffect(() => {
+        document.title = screen.title;
+    }, [screen.title]);
+
+    function navigate(path, search, hash) {
+        window.history.pushState({}, '', `${path}${search}${hash}`);
+        setPathname(path);
+        if (!hash) window.scrollTo(0, 0);
+    }
+
+    return <StitchScreen key={screen.source} screen={screen} onNavigate={navigate} />;
 }
 
 createRoot(document.getElementById('app')).render(<App />);

@@ -1,0 +1,1341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tervanoq — AI Observability, Anomaly Detection &amp; Incident Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4b1f0873e1cd922d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD6B36',
+        'light-on-secondary-container': '#5D1900',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#ECFDF3',
+        'light-on-background': '#101E19',
+        'light-surface': '#ECFDF3',
+        'light-surface-dim': '#CDDED4',
+        'light-surface-bright': '#ECFDF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E6F8EE',
+        'light-surface-container': '#E1F2E8',
+        'light-surface-container-high': '#DBECE2',
+        'light-surface-container-highest': '#D5E7DD',
+        'light-on-surface': '#101E19',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#25332D',
+        'light-inverse-on-surface': '#E4F5EB',
+        'light-inverse-primary': '#79DB8D',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'light-info': '#006A63',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#72F7EA',
+        'light-on-info-container': '#00201D',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#B43700',
+        'dark-on-secondary-container': '#FFD8CC',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#081611',
+        'dark-on-background': '#D5E7DD',
+        'dark-surface': '#081611',
+        'dark-surface-dim': '#081611',
+        'dark-surface-bright': '#2D3C36',
+        'dark-surface-container-lowest': '#04110C',
+        'dark-surface-container-low': '#101E19',
+        'dark-surface-container': '#14221D',
+        'dark-surface-container-high': '#1E2D27',
+        'dark-surface-container-highest': '#293831',
+        'dark-on-surface': '#D5E7DD',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#D5E7DD',
+        'dark-inverse-on-surface': '#25332D',
+        'dark-inverse-primary': '#006D30',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-info': '#51DBCE',
+        'dark-on-info': '#003733',
+        'dark-info-container': '#00504A',
+        'dark-on-info-container': '#72F7EA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    @keyframes quoteReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+    .testimonial-float-a { animation: floatSlow 6s ease-in-out infinite; }
+    .testimonial-float-b { animation: floatDelayed 7s ease-in-out infinite; }
+    .testimonial-reveal { animation: quoteReveal 280ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .testimonial-float-a, .testimonial-float-b, .testimonial-reveal { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface/85 backdrop-blur-md border-b border-light-outline-variant/80">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <!-- Custom Geometric Brand Mark -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" class="fill-light-primary"></rect>
+            <path d="M7 9H21M14 9V20M9.5 14.5H18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="18.5" cy="14.5" r="2" class="fill-light-secondary-container"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">Tervanoq</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/80">
+          <a href="#platform" data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap">Platform</a>
+          <a href="../anomaly-demo/AnomalyDetectionDemo.html" data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap">Live Demo</a>
+          <a href="#pricing" data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap">Pricing</a>
+          <a href="#customers" data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap">Customers</a>
+          <a href="#about" data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="#contact" data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-tertiary -->
+          <a href="#contact" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Request Demo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Centered Background-Image Hero + Wide Signal Preview -->
+      <section class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
+        <img src="/stitch-assets/overview-visual.jpg" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-95" data-stitch-original-src="72b27218339319f3===../../images/hero_tervanoq_bg.jpg">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/20 via-light-surface/15 to-light-surface"></div>
+
+        <div class="relative z-10 max-w-[1240px] mx-auto px-gutter-md md:px-page-margin pt-section-lg pb-section flex flex-col items-center gap-gutter-xl">
+          <!-- Centered Editorial Copy -->
+          <div class="max-w-3xl flex flex-col items-center text-center gap-gutter-lg">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Turn thousands of noisy alerts into one clear answer.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">Tervanoq connects your system signals, performance trends, and recent changes in real time—spotting issues early before your customers ever feel them.</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg">Request a Demo</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="../anomaly-demo/AnomalyDetectionDemo.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Explore Live Demo</span>
+              </a>
+            </div>
+
+            <!-- Centered Proof Strip -->
+            <div class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface tabular-nums">94.6%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Less alert noise</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface tabular-nums">18 sec</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Faster issue isolation</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface tabular-nums">18 min</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Early warning before impact</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wide Centered Live Signal Correlation Preview -->
+          <div class="w-full max-w-4xl">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+              <!-- Window Header -->
+              <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">radar</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">INC-4829 · prod-us-east-1</span>
+                </div>
+                <!-- COMPONENT: badge-status-warning -->
+                <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-mono text-mono-sm tabular-nums">
+                  <span data-design-text-token="mono-sm">ANOMALY +3.4σ</span>
+                </span>
+              </div>
+
+              <!-- Interactive Preview Tabs -->
+              <div role="tablist" aria-label="Incident Preview Views" class="px-gutter-lg pt-gutter-md border-b border-light-outline-variant flex flex-wrap items-center gap-gutter-lg">
+                <button type="button" role="tab" aria-selected="true" data-preview-tab="correlation" class="pb-gutter-sm border-b-2 border-light-primary font-label text-label-lg text-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Incident Correlation</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-preview-tab="forecast" class="pb-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Capacity Forecast</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-preview-tab="blast" class="pb-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Blast Radius</span>
+                </button>
+              </div>
+
+              <!-- Tab Panel 1: Incident Correlation -->
+              <div data-preview-panel="correlation" class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RAW SIGNALS INGESTED</span>
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-on-surface tabular-nums">1,420 alerts</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Across 14 microservices</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-primary flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">CORRELATED ROOT CAUSE</span>
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">1 incident</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Isolated in 18.4 seconds</span>
+                  </div>
+                </div>
+
+                <!-- Root Cause Card -->
+                <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">checkout-api · DB pool exhaustion</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">98.2% confidence</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Triggered 4m after deploy <span class="font-mono text-mono-sm text-light-on-surface">sha-9f41b2c</span>. PgBouncer wait queue rose from 12ms to 418ms p99.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">k8s: checkout-v4.12</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">otel.span: db.pool.acquire</span>
+                  </div>
+                </div>
+
+                <!-- Mini Timeline -->
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">14:18:02 UTC · Deploy sha-9f41b2c</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Correlated</span>
+                  </div>
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">14:20:41 UTC · Pool saturation forecast</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">Anomaly +3.4σ</span>
+                  </div>
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">14:21:00 UTC · Runbook PR #814 opened</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Auto-triaged</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab Panel 2: Capacity Forecast -->
+              <div data-preview-panel="forecast" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">p99 Latency &amp; Pool Saturation</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Predicted SLA breach in 18 minutes without auto-scaling</p>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">418 ms / 250 ms SLA</span>
+                </div>
+
+                <!-- Crisp SVG Forecast Chart -->
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <svg viewBox="0 0 480 150" class="w-full h-36" role="img" aria-label="Latency anomaly forecast chart showing baseline and predicted spike">
+                    <line x1="0" y1="35" x2="480" y2="35" stroke="#BECABC" stroke-dasharray="4 4" stroke-width="1"></line>
+                    <line x1="0" y1="75" x2="480" y2="75" stroke="#BECABC" stroke-width="1"></line>
+                    <line x1="0" y1="115" x2="480" y2="115" stroke="#BECABC" stroke-width="1"></line>
+                    <text x="8" y="29" fill="#AC3400" font-family="Spline Sans Mono, monospace" font-size="10">SLA THRESHOLD (250ms)</text>
+                    <polyline fill="none" stroke="#00652C" stroke-width="2.5" points="0,112 60,108 120,110 180,104 240,98 300,82"></polyline>
+                    <polyline fill="none" stroke="#AC3400" stroke-width="2.5" stroke-dasharray="5 4" points="300,82 360,54 420,28 480,16"></polyline>
+                    <circle cx="300" cy="82" r="4.5" fill="#00652C"></circle>
+                    <circle cx="360" cy="54" r="4.5" fill="#AC3400"></circle>
+                  </svg>
+                </div>
+
+                <div class="flex items-center justify-between text-light-on-surface-variant">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Model: Seasonal-EWMA v3</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Action: Scale PgBouncer +4 replicas</span>
+                </div>
+              </div>
+
+              <!-- Tab Panel 3: Blast Radius -->
+              <div data-preview-panel="blast" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Dependency graph isolated 2 impacted upstream routes while 11 sibling services remained healthy.
+                </p>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="p-gutter-md rounded bg-light-error-container text-light-on-error-container flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md">checkout-api (Root)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">12.4% 5xx</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-light-warning-container text-light-on-warning-container flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md">payment-gateway-proxy</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">+310ms p99</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md">inventory-sync-worker</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Healthy (Isolated)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Tervanoq -->
+      <section id="about" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section-lg border-b border-light-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">About Tervanoq</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Built for teams who value calm, reliable operations.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              We started Tervanoq after years of watching skilled engineering teams burn out from noisy dashboards and 3 a.m. guesswork. Our mission is simple: turn fragmented system signals into clear, trustworthy answers so teams can focus on building.
+            </p>
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">public</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Zurich · San Francisco</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Privacy-first by design</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs shadow-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">filter_center_focus</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pt-gutter-xs">Clarity over noise</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Every alert should carry context, confidence, and a clear next step—never an empty siren.
+              </p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs shadow-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">shield_lock</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pt-gutter-xs">Your data stays yours</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Sensitive customer fields are scrubbed at the edge before any analysis ever leaves your environment.
+              </p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs shadow-sm sm:col-span-2">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">hub</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pt-gutter-xs">Open standards, zero lock-in</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Connect your existing monitoring tools in minutes without proprietary agents or rip-and-replace migrations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Tiers & Enterprise Feature Matrix -->
+      <section id="pricing" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Predictable pricing aligned to operational scale.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Start with OpenTelemetry ingestion and expand into predictive anomaly detection and private VPC deployment as your infrastructure grows.
+            </p>
+          </div>
+
+          <!-- Billing Toggle -->
+          <div class="inline-flex items-center self-start rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs gap-gutter-xs" role="group" aria-label="Billing Cycle">
+            <button type="button" data-billing-btn="annual" aria-pressed="true" class="px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Annual (Save 20%)</span>
+            </button>
+            <button type="button" data-billing-btn="monthly" aria-pressed="false" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Monthly</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Pricing Tier Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Tier 1: Growth -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Growth</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">For platform teams consolidating alert noise.</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-price-annual="$490" data-price-monthly="$610" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">$490</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">500 GB/mo OTel ingestion</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">30-day full-fidelity trace retention</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Slack &amp; PagerDuty alert routing</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Start Growth Trial</span>
+            </a>
+          </article>
+
+          <!-- Tier 2: Scale (Highlighted) -->
+          <article class="h-full bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Scale</h3>
+                <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-primary font-mono text-mono-sm">MOST POPULAR</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">For high-velocity SRE teams preventing SLA breaches.</p>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-price-annual="$1,450" data-price-monthly="$1,810" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">$1,450</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">2.5 TB/mo OTel &amp; eBPF ingestion</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Predictive Anomaly Radar (18m lead)</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Automated rollback PRs &amp; 13-mo retention</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Request Scale Demo</span>
+            </a>
+          </article>
+
+          <!-- Tier 3: Enterprise -->
+          <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Enterprise</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">For regulated, multi-region IT operations.</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Custom</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">annual contract</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Unlimited volume &amp; BYOC / Private VPC</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">SAML SSO, SCIM &amp; HIPAA BAA</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">99.994% SLA &amp; dedicated architect</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contact Enterprise Sales</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Enterprise Feature Matrix -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Enterprise Capability Matrix</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ALL PLANS INCLUDE ZERO-PII SCRUBBING</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Capability</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface">Growth</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-primary">Scale</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface">Enterprise</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">OpenTelemetry &amp; eBPF Ingestion</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">500 GB/mo</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums">2.5 TB/mo</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">Unlimited / Custom</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Predictive Anomaly Radar</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">Seasonal EWMA</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Multivariate + Forecast</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-primary">Custom ML Baselines</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Causal Blast-Radius Topology</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Up to 25 services</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Unlimited services</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-primary">Cross-region federation</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Automated Runbook PRs</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant">—</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Included</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-primary">RBAC + Approval Gates</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Deployment &amp; Compliance</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant">TLS 1.3 + Encryption</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface">ISO 27001 + HIPAA</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">Private VPC / BYOC + SSO</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface">Uptime SLA &amp; Support</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">99.9% SLA</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums">99.95% SLA</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary tabular-nums">99.994% SLA · 24/7</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modern Technical Platform Capabilities with Visual Showcases -->
+      <section id="platform" class="bg-light-surface-container-low border-t border-light-outline-variant py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Under The Hood</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Observability that reasons about incidents, not just metrics.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Unify telemetry ingestion, multivariate anomaly detection, and automated incident triage in one deterministic platform.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Pillar 1: AI Observability (6 cols with image showcase) -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[16/9] bg-light-surface-container overflow-hidden border-b border-light-outline-variant">
+                  <img src="/stitch-assets/otel-signal-mesh.jpg" alt="Unified OpenTelemetry signal mesh" class="w-full h-full object-cover" data-stitch-original-src="b996248890af17d7===../../images/tech_observability_mesh.jpg">
+                  <div class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">hub</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">OTEL MESH</span>
+                  </div>
+                </div>
+                <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Observability</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">Unified OTel traces, metrics &amp; logs</p>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Ingest high-cardinality OpenTelemetry spans without blind head-sampling. Tervanoq indexes anomalous traces at 100% fidelity while compressing routine baseline traffic.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-xl py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low/50 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1.2M spans/sec per node</span>
+                <a href="#workflow" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">Inspect Pipeline</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Pillar 2: Predictive Anomaly Radar (6 cols with image showcase) -->
+            <!-- COMPONENT: card-action -->
+            <article id="anomaly-radar" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[16/9] bg-light-surface-container overflow-hidden border-b border-light-outline-variant">
+                  <img src="/stitch-assets/anomaly-wave.jpg" alt="Predictive anomaly wave detection" class="w-full h-full object-cover" data-stitch-original-src="fbe27377962b8b25===../../images/tech_anomaly_radar.jpg">
+                  <div class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">query_stats</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">DRIFT RADAR</span>
+                  </div>
+                </div>
+                <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Predictive Anomaly Radar</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Seasonality-aware drift detection</p>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Replace brittle static thresholds with multivariate baselines that learn weekly traffic curves and flag memory leaks or queue saturation 18 minutes before customer impact.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-xl py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low/50 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">False-positive rate &lt; 0.8%</span>
+                <a href="#workflow" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">View Anomaly Models</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Pillar 3: Incident Intelligence (12 cols modern dark-accent split) -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <!-- COMPONENT: badge-status-success -->
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-primary border border-light-outline-variant font-mono text-mono-sm">
+                    <span data-design-text-token="mono-sm">INCIDENT INTELLIGENCE</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface">
+                  Automated root-cause briefs delivered straight to Slack and PagerDuty.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Every correlated incident arrives with the exact offending commit, affected Kubernetes pods, blast-radius topology, and a verified rollback or scaling runbook.
+                </p>
+              </div>
+              <div class="lg:col-span-5 bg-light-inverse-surface text-light-inverse-on-surface rounded-md p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+                <div class="flex items-center justify-between border-b border-light-outline/40 pb-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-inverse-primary">#sre-incidents · Tervanoq Bot</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-inverse-on-surface/80 tabular-nums">14:21:00 UTC</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-on-surface">
+                  <strong>Root Cause:</strong> <span class="font-mono text-mono-sm text-light-inverse-primary">checkout-api</span> connection pool exhausted after <span class="font-mono text-mono-sm">sha-9f41b2c</span>.
+                </p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-on-surface/80 text-balance">
+                  Suggested action: Rollback deployment or increase <span class="font-mono text-mono-sm">PG_MAX_CONNS</span> to 120.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Workflow & Integrations with Visual Pipeline Banner -->
+      <section id="workflow" class="bg-light-surface border-t border-light-outline-variant py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Telemetry Pipeline</span>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                  From raw telemetry to resolved incident in three steps.
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+                  Select a stage to inspect how Tervanoq processes signals across your stack.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm" role="tablist" aria-label="Workflow Stages">
+                <!-- COMPONENT: card-interactive-2 -->
+                <button type="button" role="tab" aria-selected="true" data-stage-tab="ingest" class="text-left bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-lg flex flex-col gap-gutter-xs transition-colors duration-state-change shadow-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">STEP 1 · INGEST</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zero-agent OpenTelemetry &amp; cloud stream</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Connect OTLP, Prometheus, Datadog, or CloudWatch in under 5 minutes.</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-stage-tab="correlate" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">STEP 2 · CORRELATE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Causal graph &amp; deployment diffing</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Topology-aware clustering merges cascading alerts into one root-cause event.</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-stage-tab="resolve" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">STEP 3 · RESOLVE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Automated runbooks &amp; SLA protection</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Trigger safe rollback PRs or Slack triage summaries with verified context.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stage Inspector Panel + Modern Visual Architecture Area -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="relative rounded-lg overflow-hidden border border-light-outline-variant bg-light-inverse-surface shadow-sm aspect-[16/9]">
+                <img src="/stitch-assets/telemetry-pipeline.jpg" alt="Isometric 3D telemetry pipeline architecture" class="w-full h-full object-cover" data-stitch-original-src="56666684d5ec8f76===../../images/tech_workflow_pipeline.jpg">
+                <div class="absolute inset-x-0 bottom-0 px-gutter-lg py-gutter-sm bg-light-inverse-surface/95 border-t border-light-outline/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-inverse-primary">REAL-TIME CAUSAL TOPOLOGY ENGINE</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-inverse-on-surface">SUB-SECOND CORRELATION</span>
+                </div>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm">
+                <div data-stage-panel="ingest" class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">OTLP Collector Configuration</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">otel-collector.yaml</span>
+                  </div>
+                  <pre class="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg rounded font-mono text-mono-sm overflow-x-auto leading-relaxed">exporters:
+  otlp/tervanoq:
+    endpoint: &#34;ingest.tervanoq.com:4317&#34;
+    headers:
+      x-tervanoq-key: &#34;${TERVANOQ_API_KEY}&#34;
+service:
+  pipelines:
+    traces:  { receivers: [otlp], exporters: [otlp/tervanoq] }
+    metrics: { receivers: [prometheus], exporters: [otlp/tervanoq] }</pre>
+                  <div id="integrations" class="pt-gutter-sm flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">Kubernetes</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">AWS / GCP</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">Prometheus</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">PagerDuty</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-mono text-mono-sm">GitHub Actions</span>
+                  </div>
+                </div>
+
+                <div data-stage-panel="correlate" hidden class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Causal Correlation Output</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">1,420 → 1 cluster</span>
+                  </div>
+                  <pre class="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg rounded font-mono text-mono-sm overflow-x-auto leading-relaxed">{
+  &#34;incident_id&#34;: &#34;INC-4829&#34;,
+  &#34;root_service&#34;: &#34;checkout-api&#34;,
+  &#34;confidence&#34;: 0.982,
+  &#34;correlated_commit&#34;: &#34;sha-9f41b2c&#34;,
+  &#34;suppressed_downstream_alerts&#34;: 1419,
+  &#34;predicted_sla_breach_in&#34;: &#34;18m&#34;
+}</pre>
+                </div>
+
+                <div data-stage-panel="resolve" hidden class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Automated Remediation Brief</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">PR #814 Ready</span>
+                  </div>
+                  <pre class="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg rounded font-mono text-mono-sm overflow-x-auto leading-relaxed">Runbook: RB-PG-POOL-04
+1. Verified checkout-v4.12 increased pool hold time by 340%
+2. Opened rollback PR #814 targeting prod-us-east-1
+3. Posted root-cause brief to #sre-incidents (MTTR: 4m 12s)</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enterprise Metrics & Security Band -->
+      <section id="enterprise" class="bg-light-inverse-surface text-light-inverse-on-surface py-section">
+        <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-primary tabular-nums">99.994%</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">Multi-region ingestion uptime SLA</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-primary tabular-nums">73%</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">Average MTTR reduction in 60 days</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-primary">ISO 27001</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">End-to-end encrypted &amp; HIPAA ready</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-primary">Zero PII</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">Edge-scrubbed before AI correlation</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Creative Motion-Driven Customer Stories -->
+      <section id="customers" class="bg-light-surface-container-low border-y border-light-outline-variant py-section-lg overflow-hidden">
+        <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Teams sleep better when systems speak clearly.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Hear how engineering and operations leaders traded constant alert noise for calm, predictable days.
+            </p>
+          </div>
+
+          <div class="flex flex-col lg:flex-row items-center gap-gutter-xl">
+            <!-- Left: Organic Floating Portrait Constellation (Non-Grid) -->
+            <div class="w-full lg:w-5/12">
+              <!-- Desktop Staggered Constellation -->
+              <div class="hidden lg:block relative min-h-[380px]">
+                <button type="button" data-story-trigger="0" aria-label="Read story from Maren Lindqvist at VektorPay" class="testimonial-float-a absolute top-2 left-4 w-36 h-44 rounded-lg overflow-hidden border-2 shadow-md transition-transform duration-surface-enter ease-surface-enter hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary border-light-outline-variant opacity-80">
+                  <img src="/stitch-assets/maren-lindqvist.jpg" alt="Maren Lindqvist" class="w-full h-full object-cover" data-stitch-original-src="3e2d5834ba2f2571===../../images/avatar_maren.jpg">
+                </button>
+
+                <button type="button" data-story-trigger="1" aria-label="Read story from Tariq Al-Mansoor at Kestrel Cloud" class="testimonial-float-b absolute top-10 right-6 w-32 h-36 rounded-lg overflow-hidden border-2 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:scale-105 hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary border-light-outline-variant opacity-80">
+                  <img src="/stitch-assets/tariq-al-mansoor.jpg" alt="Tariq Al-Mansoor" class="w-full h-full object-cover" data-stitch-original-src="b7eaeac1fdc9dfa5===../../images/avatar_tariq.jpg">
+                </button>
+
+                <button type="button" data-story-trigger="2" aria-label="Read story from Nadia Chen at Boreal Health" class="testimonial-float-b absolute bottom-4 left-20 w-32 h-36 rounded-lg overflow-hidden border-2 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:scale-105 hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary border-light-outline-variant opacity-80">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDG8MzMGr2b2k908XUtch5R7MVKJ0dgT3EbxpdcW2as1m3MxtjmOZmW1VXIclKT7tNEf1_Y0Tnct5I2CbKO2AwOoz9D7bRQLZ3lkJHw8QLI51zdzDiFyHkqH6hdHK5uZZvUg0y_wL869qle55q_k7kR9g_cd8QiRFlgWOlzWgGRRYalJS2aFQaQyuZCTuXxL2OYayamYJgoSn5gtzXjY7kTwifh3aPtNtgJ-K4_xD1UhZcdlWU-mg" alt="Nadia Chen" class="w-full h-full object-cover" data-stitch-original-src="de7c6d44914d1ef5===../../images/avatar_nadia.jpg">
+                </button>
+
+                <button type="button" data-story-trigger="3" aria-label="Read story from Henrik Solberg at NordicGrid" class="testimonial-float-a absolute bottom-0 right-10 w-36 h-40 rounded-lg overflow-hidden border-2 shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:scale-105 hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary border-light-primary scale-105">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9UY8QQBJluEKY17TrGHN1iFAlaQ25mhOHr8QFun-vzWHZlMbGTbQIXAuQvLbTRytRaAqv-J6vqe35GqjlEQYGlVzfH5FFu7w3b5j0e13zTXqjIhb9IjJd5brdzEr4mOM7SZfbjo-oDvXHLrg4LxEYE78dSHv1TDLeYd-b_IHvxxnt6TjyKh33fdGXTgGhW9yHpM9aQv3rTQmW-WpgPQ5ThmDizsiwEFOgdykwQxn8lV0jHwDxiLRu" alt="Henrik Solberg" class="w-full h-full object-cover" data-stitch-original-src="b704c821776f8cdb===../../images/avatar_henrik.jpg">
+                </button>
+              </div>
+
+              <!-- Mobile / Tablet Overlapping Portrait Strip -->
+              <div class="flex lg:hidden items-center justify-center -space-x-3 py-gutter-sm">
+                <button type="button" data-story-trigger="0" aria-label="Maren Lindqvist" class="w-16 h-16 rounded-full overflow-hidden border-2 shadow-sm transition-transform duration-state-change border-light-outline-variant opacity-80">
+                  <img src="/stitch-assets/maren-lindqvist.jpg" alt="Maren Lindqvist" class="w-full h-full object-cover" data-stitch-original-src="3e2d5834ba2f2571===../../images/avatar_maren.jpg">
+                </button>
+                <button type="button" data-story-trigger="1" aria-label="Tariq Al-Mansoor" class="w-16 h-16 rounded-full overflow-hidden border-2 border-light-surface-container-lowest shadow-sm transition-transform duration-state-change border-light-outline-variant opacity-80">
+                  <img src="/stitch-assets/tariq-al-mansoor.jpg" alt="Tariq Al-Mansoor" class="w-full h-full object-cover" data-stitch-original-src="b7eaeac1fdc9dfa5===../../images/avatar_tariq.jpg">
+                </button>
+                <button type="button" data-story-trigger="2" aria-label="Nadia Chen" class="w-16 h-16 rounded-full overflow-hidden border-2 border-light-surface-container-lowest shadow-sm transition-transform duration-state-change border-light-outline-variant opacity-80">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDG8MzMGr2b2k908XUtch5R7MVKJ0dgT3EbxpdcW2as1m3MxtjmOZmW1VXIclKT7tNEf1_Y0Tnct5I2CbKO2AwOoz9D7bRQLZ3lkJHw8QLI51zdzDiFyHkqH6hdHK5uZZvUg0y_wL869qle55q_k7kR9g_cd8QiRFlgWOlzWgGRRYalJS2aFQaQyuZCTuXxL2OYayamYJgoSn5gtzXjY7kTwifh3aPtNtgJ-K4_xD1UhZcdlWU-mg" alt="Nadia Chen" class="w-full h-full object-cover" data-stitch-original-src="de7c6d44914d1ef5===../../images/avatar_nadia.jpg">
+                </button>
+                <button type="button" data-story-trigger="3" aria-label="Henrik Solberg" class="w-16 h-16 rounded-full overflow-hidden border-2 border-light-surface-container-lowest shadow-sm transition-transform duration-state-change border-light-primary scale-105">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9UY8QQBJluEKY17TrGHN1iFAlaQ25mhOHr8QFun-vzWHZlMbGTbQIXAuQvLbTRytRaAqv-J6vqe35GqjlEQYGlVzfH5FFu7w3b5j0e13zTXqjIhb9IjJd5brdzEr4mOM7SZfbjo-oDvXHLrg4LxEYE78dSHv1TDLeYd-b_IHvxxnt6TjyKh33fdGXTgGhW9yHpM9aQv3rTQmW-WpgPQ5ThmDizsiwEFOgdykwQxn8lV0jHwDxiLRu" alt="Henrik Solberg" class="w-full h-full object-cover" data-stitch-original-src="b704c821776f8cdb===../../images/avatar_henrik.jpg">
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Animated Editorial Quote Spotlight -->
+            <div class="w-full lg:w-7/12">
+              <div id="testimonial-stage" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-xl">
+                <div id="story-content" class="flex flex-col gap-gutter-lg testimonial-reveal">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span id="story-outcome" data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-primary font-label text-label-md">Effortless morning handoffs</span>
+                    <span id="story-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">04 / 04</span>
+                  </div>
+
+                  <blockquote id="story-quote" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-pretty">“Morning handoffs used to take an hour of piecing together chat threads. Now everyone sees the exact story of what happened and what fixed it in one place.”</blockquote>
+                </div>
+
+                <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img id="story-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrAMqEKSMX-FHUi8N5hU7JgCllqQXVzzWCXr5IIhlKTh0mHfBUWEkWubjXBCAY91GRaFTuCgAykxm0U0GA1ly-ljWkBkdJg84-hNYAmdmojSUYOcX3L6-7eGgfztg6XLDH21gJa-wInC1GwVAUXJ5ydZ9j2MLCSv3DQ2KIqOSofUUSrSfcM9Yepll_LywBpk_33IPDHvNgSJz9gp1JT9Ef6Nvw7KMVjftj6GVNhY7zy2EXRBSHySP1AG" alt="Henrik Solberg" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant">
+                    <div class="flex flex-col">
+                      <span id="story-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Henrik Solberg</span>
+                      <span id="story-role" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Director of Operations, NordicGrid</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-sm">
+                    <button id="story-prev" type="button" aria-label="Previous testimonial" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                    </button>
+                    <button id="story-next" type="button" aria-label="Next testimonial" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form Section -->
+      <section id="contact" class="bg-light-surface-container-low border-t border-light-outline-variant py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Contact Us</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              See your alert noise drop in 15 minutes.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Have questions about pricing, want a live walkthrough, or curious how Tervanoq fits your stack? Send us a note and our team will reply within one business day.
+            </p>
+
+            <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">hello@tervanoq.com</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Typical reply under 1 business day</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm">
+            <form id="contact-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Alex Rivera" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="alex@company.com" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-company" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Company</label>
+                  <input id="contact-company" name="company" type="text" placeholder="Acme Cloud" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-topic" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">How can we help?</label>
+                  <select id="contact-topic" name="topic" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option value="demo">Request a live demo</option>
+                    <option value="pricing">Pricing &amp; enterprise plans</option>
+                    <option value="general">General question or partnership</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-message" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Message</label>
+                <textarea id="contact-message" name="message" rows="3" placeholder="Tell us a bit about your team and what you&#39;re looking to improve..." class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></textarea>
+              </div>
+
+              <div class="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">No spam. We only use this to reply to your inquiry.</span>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Send Message</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="contact-success" hidden class="py-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container-high text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Thanks for reaching out</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+                We received your message and a Tervanoq team member will follow up within one business day.
+              </p>
+              <button id="contact-reset" type="button" class="mt-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                Send another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Regional Branches (Small Expandable Section) -->
+      <section id="branches" class="bg-light-surface border-t border-light-outline-variant py-section">
+        <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Our Branches</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Regional offices</h2>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Select a branch to view its complete street address and hours.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start">
+            <!-- Branch 1: Zurich (Expanded by default) -->
+            <div data-branch-card="zurich" class="bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-full bg-light-surface-container-high text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zurich HQ</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Europe · Engineering &amp; Operations</span>
+                  </div>
+                </div>
+                <button type="button" data-branch-toggle="zurich" aria-expanded="true" aria-controls="branch-address-zurich" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+                  <span data-branch-label>Hide Address</span>
+                  <span class="material-symbols-outlined text-title-md" data-branch-icon aria-hidden="true">expand_less</span>
+                </button>
+              </div>
+              <div id="branch-address-zurich" data-branch-panel="zurich" class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bahnhofstrasse 42, Suite 400<br>8001 Zürich, Switzerland</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Mon–Fri · 08:30–18:00 CET · +41 44 580 24 10</span>
+              </div>
+            </div>
+
+            <!-- Branch 2: San Francisco (Collapsed by default) -->
+            <div data-branch-card="sf" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">San Francisco</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">North America · Customer Solutions</span>
+                  </div>
+                </div>
+                <button type="button" data-branch-toggle="sf" aria-expanded="false" aria-controls="branch-address-sf" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-light-primary">
+                  <span data-branch-label>Show Address</span>
+                  <span class="material-symbols-outlined text-title-md" data-branch-icon aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+              <div id="branch-address-sf" data-branch-panel="sf" hidden class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">548 Market St, Suite 38200<br>San Francisco, CA 94104, USA</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Mon–Fri · 08:30–17:30 PT · +1 (415) 890-4120</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modern Streamlined Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-sm">
+            <a href="#" class="inline-flex items-center gap-gutter-sm text-light-on-surface w-fit">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect width="28" height="28" rx="6" class="fill-light-primary"></rect>
+                <path d="M7 9H21M14 9V20M9.5 14.5H18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="18.5" cy="14.5" r="2" class="fill-light-secondary-container"></circle>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">Tervanoq</span>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Calm, predictive operations and incident clarity for modern teams.
+            </p>
+          </div>
+
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm">
+            <a href="#about" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a>
+            <a href="#pricing" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Pricing</a>
+            <a href="#platform" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Platform</a>
+            <a href="../anomaly-demo/AnomalyDetectionDemo.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Live Demo</a>
+            <a href="#customers" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Customers</a>
+            <a href="#contact" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">© 2026 Tervanoq Inc.</span>
+            <a href="#about" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Privacy</a>
+            <a href="#about" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Terms</a>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm" aria-label="Social Media">
+            <a href="#contact" aria-label="Tervanoq on Facebook" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"></path>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Tervanoq on YouTube" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.5 28.5 0 0 0 2 12a28.5 28.5 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.5 28.5 0 0 0 22 12a28.5 28.5 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Tervanoq on LinkedIn" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.9 8.5a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM5 10h3.8v10H5V10zm6.2 0h3.6v1.4h.1c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.4 2.4 4.4 5.6V20h-3.8v-4.3c0-1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3V20h-3.8V10z"></path>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Tervanoq on X" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.2 3h3.3l-7.2 8.2L22.8 21h-6.6l-5.2-6.8L5 21H1.7l7.7-8.8L1.2 3H8l4.7 6.2L18.2 3zm-1.2 16h1.8L7.1 4.9H5.2L17 19z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="3e2d5834ba2f2571===../../images/avatar_maren.jpg|||b7eaeac1fdc9dfa5===../../images/avatar_tariq.jpg|||de7c6d44914d1ef5===../../images/avatar_nadia.jpg|||b704c821776f8cdb===../../images/avatar_henrik.jpg">
+    // Hero Signal Preview Tabs
+    document.querySelectorAll('[data-preview-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-preview-tab');
+        document.querySelectorAll('[data-preview-tab]').forEach((t) => {
+          const active = t.getAttribute('data-preview-tab') === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-light-primary', active);
+          t.classList.toggle('text-light-primary', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        document.querySelectorAll('[data-preview-panel]').forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-preview-panel') !== target;
+        });
+      });
+    });
+
+    // Workflow Stage Tabs
+    document.querySelectorAll('[data-stage-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-stage-tab');
+        document.querySelectorAll('[data-stage-tab]').forEach((t) => {
+          const active = t.getAttribute('data-stage-tab') === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-light-primary', active);
+          t.classList.toggle('border-light-outline-variant', !active);
+        });
+        document.querySelectorAll('[data-stage-panel]').forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-stage-panel') !== target;
+        });
+      });
+    });
+
+    // Pricing Billing Toggle
+    document.querySelectorAll('[data-billing-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-billing-btn');
+        document.querySelectorAll('[data-billing-btn]').forEach((b) => {
+          const active = b.getAttribute('data-billing-btn') === mode;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        document.querySelectorAll('[data-price-annual]').forEach((el) => {
+          el.textContent = mode === 'annual' ? el.getAttribute('data-price-annual') : el.getAttribute('data-price-monthly');
+        });
+      });
+    });
+
+    // Creative Motion-Driven Customer Stories
+    const STORIES = [
+      {
+        outcome: 'Quiet nights on call',
+        quote: '“Before Tervanoq, a single hiccup would set off dozens of alarms at once. Now our team gets one clear answer in seconds—and our engineers actually sleep through the night.”',
+        name: 'Maren Lindqvist',
+        role: 'VP of Platform Engineering, VektorPay',
+        avatar: '/stitch-assets/maren-lindqvist.jpg'
+      },
+      {
+        outcome: 'Zero false wake-ups',
+        quote: '“We used to wake up for routine nightly traffic spikes that weren’t real problems. Tervanoq learned our normal rhythm and only taps us on the shoulder when something truly needs care.”',
+        name: 'Tariq Al-Mansoor',
+        role: 'Principal Reliability Lead, Kestrel Cloud',
+        avatar: '/stitch-assets/tariq-al-mansoor.jpg'
+      },
+      {
+        outcome: 'Trusted privacy & calm',
+        quote: '“Our leadership needed confidence that adopting smarter monitoring wouldn’t put patient privacy at risk. Tervanoq gave us complete clarity while keeping sensitive data strictly inside our own walls.”',
+        name: 'Nadia Chen',
+        role: 'Chief Information Security Officer, Boreal Health',
+        avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDG8MzMGr2b2k908XUtch5R7MVKJ0dgT3EbxpdcW2as1m3MxtjmOZmW1VXIclKT7tNEf1_Y0Tnct5I2CbKO2AwOoz9D7bRQLZ3lkJHw8QLI51zdzDiFyHkqH6hdHK5uZZvUg0y_wL869qle55q_k7kR9g_cd8QiRFlgWOlzWgGRRYalJS2aFQaQyuZCTuXxL2OYayamYJgoSn5gtzXjY7kTwifh3aPtNtgJ-K4_xD1UhZcdlWU-mg'
+      },
+      {
+        outcome: 'Effortless morning handoffs',
+        quote: '“Morning handoffs used to take an hour of piecing together chat threads. Now everyone sees the exact story of what happened and what fixed it in one place.”',
+        name: 'Henrik Solberg',
+        role: 'Director of Operations, NordicGrid',
+        avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrD9UY8QQBJluEKY17TrGHN1iFAlaQ25mhOHr8QFun-vzWHZlMbGTbQIXAuQvLbTRytRaAqv-J6vqe35GqjlEQYGlVzfH5FFu7w3b5j0e13zTXqjIhb9IjJd5brdzEr4mOM7SZfbjo-oDvXHLrg4LxEYE78dSHv1TDLeYd-b_IHvxxnt6TjyKh33fdGXTgGhW9yHpM9aQv3rTQmW-WpgPQ5ThmDizsiwEFOgdykwQxn8lV0jHwDxiLRu'
+      }
+    ];
+
+    let activeStory = 0;
+    function setStory(index) {
+      activeStory = (index + STORIES.length) % STORIES.length;
+      const s = STORIES[activeStory];
+      const content = document.getElementById('story-content');
+      content.classList.remove('testimonial-reveal');
+      void content.offsetWidth;
+      content.classList.add('testimonial-reveal');
+
+      document.getElementById('story-outcome').textContent = s.outcome;
+      document.getElementById('story-counter').textContent = `0${activeStory + 1} / 0${STORIES.length}`;
+      document.getElementById('story-quote').textContent = s.quote;
+      document.getElementById('story-name').textContent = s.name;
+      document.getElementById('story-role').textContent = s.role;
+      const av = document.getElementById('story-avatar');
+      av.src = s.avatar;
+      av.alt = s.name;
+
+      document.querySelectorAll('[data-story-trigger]').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-story-trigger'));
+        const isActive = idx === activeStory;
+        btn.classList.toggle('border-light-primary', isActive);
+        btn.classList.toggle('border-light-outline-variant', !isActive);
+        btn.classList.toggle('opacity-80', !isActive);
+        btn.classList.toggle('scale-105', isActive);
+      });
+    }
+
+    document.querySelectorAll('[data-story-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => setStory(Number(btn.getAttribute('data-story-trigger'))));
+    });
+    document.getElementById('story-prev').addEventListener('click', () => setStory(activeStory - 1));
+    document.getElementById('story-next').addEventListener('click', () => setStory(activeStory + 1));
+
+    let storyTimer = setInterval(() => setStory(activeStory + 1), 6500);
+    const stageEl = document.getElementById('customers');
+    stageEl.addEventListener('mouseenter', () => clearInterval(storyTimer));
+    stageEl.addEventListener('mouseleave', () => {
+      storyTimer = setInterval(() => setStory(activeStory + 1), 6500);
+    });
+
+    // Contact Form Submission
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccess = document.getElementById('contact-success');
+    const contactReset = document.getElementById('contact-reset');
+    if (contactForm && contactSuccess && contactReset) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactForm.hidden = true;
+        contactSuccess.hidden = false;
+      });
+      contactReset.addEventListener('click', () => {
+        contactForm.reset();
+        contactSuccess.hidden = true;
+        contactForm.hidden = false;
+      });
+    }
+
+    // Regional Branches Expand/Collapse
+    document.querySelectorAll('[data-branch-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-branch-toggle');
+        const panel = document.querySelector(`[data-branch-panel="${key}"]`);
+        const card = document.querySelector(`[data-branch-card="${key}"]`);
+        const label = btn.querySelector('[data-branch-label]');
+        const icon = btn.querySelector('[data-branch-icon]');
+        if (!panel || !card) return;
+
+        const willExpand = panel.hidden;
+        panel.hidden = !willExpand;
+        btn.setAttribute('aria-expanded', willExpand ? 'true' : 'false');
+        if (label) label.textContent = willExpand ? 'Hide Address' : 'Show Address';
+        if (icon) icon.textContent = willExpand ? 'expand_less' : 'expand_more';
+
+        card.classList.toggle('border-light-primary', willExpand);
+        card.classList.toggle('border-light-outline-variant', !willExpand);
+
+        btn.classList.toggle('bg-light-primary', willExpand);
+        btn.classList.toggle('text-light-on-primary', willExpand);
+        btn.classList.toggle('hover:bg-light-primary-container', willExpand);
+        btn.classList.toggle('bg-light-surface-container-low', !willExpand);
+        btn.classList.toggle('text-light-on-surface', !willExpand);
+        btn.classList.toggle('border', !willExpand);
+        btn.classList.toggle('border-light-outline-variant', !willExpand);
+        btn.classList.toggle('hover:border-light-primary', !willExpand);
+      });
+    });
+  </script>
+
+
+</body></html>
